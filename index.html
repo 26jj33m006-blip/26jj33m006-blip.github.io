@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#181427">
-  <meta name="description" content="월요일로부터 지구를 지켜라! 눌러서 지구를 돌리고, 우주 최악의 월요일을 살아남는 병맛 미니게임.">
-  <title>월요일 방어본부 — 지구를 굴려라!</title>
+  <meta name="description" content="황당한 외계 미니게임과 다섯 번의 선택으로 결말이 달라지는 지하철 공포 스토리 게임.">
+  <title>월요일 방어본부 · 마지막 막차</title>
   <style>
     :root {
       color-scheme: dark;
@@ -43,7 +43,7 @@
     header { display: flex; height: 72px; align-items: center; justify-content: space-between; border-bottom: 1px solid rgb(255 255 255 / 10%); }
     .brand { display: flex; align-items: center; gap: 10px; color: var(--paper); font-size: 15px; font-weight: 900; text-decoration: none; letter-spacing: -.3px; }
     .brand-mark { display: grid; width: 35px; height: 35px; place-items: center; color: var(--ink); background: var(--yellow); border-radius: 12px; font-size: 20px; transform: rotate(-8deg); }
-    .header-note { color: var(--muted); font-size: 11px; }
+    .header-note { color: var(--muted); font-size: 11px; text-decoration: none; }
 
     .hero {
       position: relative;
@@ -157,6 +157,92 @@
     .how-to { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 17px 0 35px; }
     .tip { padding: 13px 15px; color: #d4cedf; background: rgb(36 32 58 / 70%); border: 1px solid #3b3652; border-radius: 12px; font-size: 10px; }
     .tip strong { display: block; margin-bottom: 3px; color: var(--yellow); font-size: 11px; }
+    .nightmare-section { margin: 54px 0 38px; scroll-margin-top: 20px; }
+    .nightmare-heading { margin-bottom: 17px; }
+    .nightmare-heading .eyebrow { color: #ff9aaf; }
+    .nightmare-heading h2 { margin: 8px 0 5px; font-size: clamp(27px, 4vw, 40px); letter-spacing: -1.5px; }
+    .nightmare-heading p { max-width: 700px; margin: 0; color: #c1bbcf; font-size: 12px; }
+    .horror-card { overflow: hidden; background: #17131d; border: 1px solid #553544; border-radius: 18px; box-shadow: 0 25px 70px rgb(0 0 0 / 25%); }
+    .horror-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 19px; background: #241822; border-bottom: 1px solid #49303e; }
+    .horror-title { font-size: 13px; font-weight: 900; }
+    .horror-count { padding: 5px 9px; color: #ffb7c8; background: #382330; border: 1px solid #654151; border-radius: 99px; font-size: 10px; font-weight: 800; white-space: nowrap; }
+    .horror-scene {
+      position: relative;
+      display: flex;
+      min-height: 340px;
+      align-items: center;
+      overflow: hidden;
+      padding: 36px clamp(17px, 5vw, 52px);
+      background:
+        radial-gradient(ellipse at 83% 30%, rgb(175 30 55 / 19%), transparent 28%),
+        linear-gradient(90deg, rgb(10 9 15 / 82%) 0 42%, rgb(12 10 16 / 27%) 76%, rgb(12 10 16 / 65%)),
+        repeating-linear-gradient(90deg, transparent 0 65px, rgb(255 255 255 / 3%) 66px 68px),
+        linear-gradient(180deg, #30222b, #1a151d 61%, #0e0c12);
+      isolation: isolate;
+    }
+
+    .horror-scene::before {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(0deg, #0c0b10 0 8%, transparent 8.5%),
+        linear-gradient(90deg, transparent 0 79%, rgb(177 32 50 / 20%) 79.3% 80%, transparent 80.4%),
+        radial-gradient(ellipse at 78% 96%, rgb(195 52 68 / 20%), transparent 40%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .horror-scene::after { position: absolute; right: 0; bottom: 7%; left: 0; height: 1px; background: linear-gradient(90deg, transparent, rgb(247 196 206 / 25%), transparent); content: ""; }
+    .horror-scene[data-distance="1"] { background-color: #21161e; }
+    .horror-scene[data-distance="2"] { background-color: #27141d; }
+    .horror-scene[data-distance="3"], .horror-scene[data-distance="4"] { background-color: #30121d; }
+    .horror-label { position: absolute; top: 15px; left: 19px; z-index: 3; color: #c2aeb8; font-size: 9px; font-weight: 800; letter-spacing: 1.4px; }
+    .horror-story { position: relative; z-index: 2; width: min(610px, 76%); padding: 19px 21px; background: rgb(18 14 21 / 91%); border: 1px solid rgb(224 144 162 / 30%); border-radius: 13px; box-shadow: 0 15px 55px rgb(0 0 0 / 24%); }
+    .horror-story h3 { margin: 0 0 8px; color: #ffd0d8; font-size: 17px; letter-spacing: -.3px; }
+    .horror-story p { margin: 0; color: #e4dbe2; font-size: 12px; line-height: 1.9; white-space: pre-line; }
+    .horror-whisper { margin-top: 11px !important; color: #ff9fb2 !important; font-size: 11px !important; font-style: italic; }
+    .stalker { position: absolute; right: 11%; bottom: 2%; z-index: 1; width: clamp(105px, 17vw, 175px); height: 280px; opacity: .94; filter: drop-shadow(0 0 20px rgb(159 31 51 / 22%)); transform: scale(.58); transform-origin: 50% 100%; transition: transform .75s ease, filter .5s ease; }
+    .horror-scene[data-distance="1"] .stalker { transform: scale(.7); }
+    .horror-scene[data-distance="2"] .stalker { transform: scale(.82); }
+    .horror-scene[data-distance="3"] .stalker { transform: scale(.95); filter: drop-shadow(0 0 28px rgb(199 39 61 / 32%)); }
+    .horror-scene[data-distance="4"] .stalker { transform: scale(1.08); filter: drop-shadow(0 0 35px rgb(226 48 69 / 45%)); }
+    .horror-progress { height: 4px; background: #382532; }
+    .horror-progress-fill { width: 0; height: 100%; background: linear-gradient(90deg, #b83c59, #ff8098); transition: width .45s ease; }
+    .horror-choices { display: grid; gap: 9px; padding: 17px 19px 20px; background: #17131d; }
+    .horror-choice {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      gap: 11px;
+      padding: 12px 14px;
+      color: #eee5eb;
+      text-align: left;
+      background: #211a24;
+      border: 1px solid #4b3544;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 11px;
+      line-height: 1.6;
+      transition: background .16s ease, border-color .16s ease, transform .16s ease;
+    }
+
+    .horror-choice::before { display: grid; width: 24px; height: 24px; flex: 0 0 24px; place-items: center; color: #ffc0ce; background: #382330; border-radius: 7px; content: attr(data-letter); font-size: 10px; font-weight: 900; }
+    .horror-choice:hover { background: #30202b; border-color: #bb6177; transform: translateX(3px); }
+    .horror-choice:disabled { cursor: default; opacity: .55; transform: none; }
+    .horror-choice.selected { color: #fff3f4; background: #39212c; border-color: #d7778d; opacity: 1; }
+    .horror-followup { display: none; margin: 0 19px 15px; padding: 12px 14px; color: #ded3dc; background: #251b27; border-left: 3px solid #ff849a; border-radius: 0 9px 9px 0; font-size: 11px; line-height: 1.8; white-space: pre-line; }
+    .horror-followup.visible { display: block; }
+    .horror-continue { display: none; margin: 0 19px 19px; padding: 10px 15px; color: #21151b; background: #ff9aaf; border: 0; border-radius: 9px; cursor: pointer; font-size: 11px; font-weight: 900; }
+    .horror-continue.visible { display: inline-flex; align-items: center; gap: 10px; }
+    .horror-continue:hover { filter: brightness(1.08); }
+    .horror-ending { display: none; margin: 0 19px 19px; padding: 14px 16px; background: #30202b; border: 1px solid #815264; border-radius: 10px; }
+    .horror-ending.visible { display: block; }
+    .horror-ending strong { color: #ffbdca; font-size: 13px; }
+    .horror-ending p { margin: 5px 0 0; color: #e4dbe2; font-size: 11px; line-height: 1.8; }
+    .horror-reset { display: none; margin: 0 19px 19px; padding: 9px 13px; color: #eadde5; background: transparent; border: 1px solid #624554; border-radius: 9px; cursor: pointer; font-size: 10px; }
+    .horror-reset.visible { display: inline-flex; }
+    .horror-note { margin: 9px 2px 0; color: #a59ba7; font-size: 9px; }
     footer { padding: 18px 0 27px; color: #807a93; border-top: 1px solid rgb(255 255 255 / 8%); font-size: 9px; text-align: center; }
 
     @media (max-width: 760px) {
@@ -166,6 +252,9 @@
       .game-layout { grid-template-columns: 1fr; }
       .side-card { position: static; }
       .how-to { grid-template-columns: 1fr; }
+      .horror-scene { min-height: 360px; align-items: flex-start; padding-top: 72px; }
+      .horror-story { width: min(100%, 590px); }
+      .stalker { right: 4%; width: 125px; height: 215px; opacity: .53; }
     }
 
     @media (max-width: 520px) {
@@ -189,6 +278,18 @@
       .transcript { min-height: 195px; padding: 14px 12px; }
       .composer { padding: 12px; }
       .send-button { min-width: 70px; padding-inline: 9px; }
+      .nightmare-section { margin-top: 37px; }
+      .horror-top { padding: 12px; }
+      .horror-title { font-size: 11px; }
+      .horror-scene { min-height: 390px; padding: 71px 13px 80px; }
+      .horror-story { width: 100%; padding: 15px; }
+      .horror-story h3 { font-size: 15px; }
+      .horror-story p { font-size: 11px; }
+      .stalker { right: 1%; bottom: 0; width: 112px; height: 190px; opacity: .36; }
+      .horror-choices { padding: 13px 12px 16px; }
+      .horror-choice { padding: 10px 11px; font-size: 10px; }
+      .horror-followup, .horror-ending { margin-right: 12px; margin-left: 12px; }
+      .horror-continue, .horror-reset { margin-left: 12px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -202,7 +303,7 @@
       <span class="brand-mark" aria-hidden="true">🛡</span>
       <span>월요일 방어본부</span>
     </a>
-    <span class="header-note">인류의 마지막 출근 기록을 저장 중...</span>
+    <a class="header-note" href="#nightmare">두 번째 게임: 마지막 막차</a>
   </header>
 
   <main class="wrap" id="home">
@@ -278,6 +379,71 @@
       <div class="tip"><strong>01 · 지시하기</strong>작전 지시에 아무 말이나 적고 외계 본부에 전송한다.</div>
       <div class="tip"><strong>02 · 상황 보기</strong>말투와 단어에 따라 외계인의 허술한 계획이 바뀐다.</div>
       <div class="tip"><strong>03 · 살아남기</strong>여섯 번의 작전 후 지구와 월요일의 운명이 결정된다.</div>
+    </section>
+
+    <section class="nightmare-section" id="nightmare" aria-labelledby="nightmare-title">
+      <div class="nightmare-heading">
+        <span class="eyebrow">A QUIET NIGHT · A WRONG SHADOW</span>
+        <h2 id="nightmare-title">두 번째 게임: 마지막 막차</h2>
+        <p>막차가 떠난 지하철역. 금 간 가면을 쓴 살인마가 당신을 쫓는다. 뒤에서 들리는 발소리는 당신이 멈춰도 멈추지 않는다. 다섯 번의 선택으로 오늘 밤의 운명을 정하세요.</p>
+        <p class="horror-note">긴장감 있는 추격과 공포 연출이 포함되어 있습니다. 잔혹한 장면은 묘사하지 않습니다.</p>
+      </div>
+
+      <div class="horror-card">
+        <div class="horror-top">
+          <span class="horror-title">🌑 생존 기록: 마지막 막차</span>
+          <span class="horror-count" id="horror-count">프롤로그</span>
+        </div>
+        <div class="horror-progress" role="meter" aria-label="스토리 진행도" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+          <div class="horror-progress-fill" id="horror-progress"></div>
+        </div>
+        <div class="horror-scene" id="horror-scene" data-distance="0">
+          <span class="horror-label" id="horror-location">23:48 · 지하철 3번 승강장</span>
+          <svg class="stalker" viewBox="0 0 160 300" role="img" aria-label="멀리 어둠 속에 서 있는 금이 간 흰 가면의 살인마">
+            <defs>
+              <linearGradient id="coat-shade" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#29232b"/>
+                <stop offset=".48" stop-color="#111016"/>
+                <stop offset="1" stop-color="#050509"/>
+              </linearGradient>
+              <linearGradient id="mask-shade" x1="0" x2=".9" y1="0" y2="1">
+                <stop offset="0" stop-color="#e4ddd2"/>
+                <stop offset=".68" stop-color="#aaa19a"/>
+                <stop offset="1" stop-color="#665e60"/>
+              </linearGradient>
+              <filter id="mask-glow" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="3" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <ellipse cx="81" cy="292" rx="66" ry="7" fill="#060509" opacity=".8"/>
+            <path d="M56 126 36 142C20 154 12 193 9 228L2 289h156l-8-72c-4-41-13-66-31-79l-17-12Z" fill="url(#coat-shade)"/>
+            <path d="m52 141-24 18-12 78 21 5 20-67m51-34 25 19 13 78-22 4-20-64" fill="#0d0c12"/>
+            <path d="M57 115v26l24 31 25-32v-26Z" fill="#3a3038"/>
+            <path d="M43 69C42 37 58 16 81 15s41 22 39 55l-5 41c-3 20-17 32-34 32s-31-12-34-32Z" fill="#17151b"/>
+            <path d="M52 56c3-22 16-32 30-32s27 10 30 32l-4 42c-3 18-14 28-26 28S59 116 56 98Z" fill="url(#mask-shade)" filter="url(#mask-glow)"/>
+            <path d="m61 76 16-4-1 10-16 2Zm27-4 16 4 1 8-16-2Z" fill="#0b0a10"/>
+            <path d="M83 31 78 53l8 13-11 13 8 9-9 13 6 10" fill="none" stroke="#51484b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+            <path d="M69 103q12 4 25 0" fill="none" stroke="#484044" stroke-linecap="round" stroke-width="2"/>
+            <path d="M52 56c4-26 16-41 30-41 19 0 34 17 38 47-8-14-17-21-26-23-15 9-27 12-42 17Z" fill="#0b0a0f"/>
+            <path d="m59 144 21 42 21-42-13-10H72Z" fill="#211c24"/>
+            <path d="m80 186 1 92m1-92 32 91" stroke="#39313a" stroke-width="2" opacity=".5"/>
+          </svg>
+          <div class="horror-story">
+            <h3 id="horror-chapter">막차가 떠난 플랫폼</h3>
+            <p id="horror-text" aria-live="polite"></p>
+            <p class="horror-whisper" id="horror-whisper"></p>
+          </div>
+        </div>
+        <div class="horror-choices" id="horror-choices" role="group" aria-label="운명을 바꿀 선택지"></div>
+        <div class="horror-followup" id="horror-followup" aria-live="polite"></div>
+        <button class="horror-continue" id="horror-continue" type="button">다음 장면 <span aria-hidden="true">→</span></button>
+        <div class="horror-ending" id="horror-ending" aria-live="polite">
+          <strong id="horror-ending-title"></strong>
+          <p id="horror-ending-text"></p>
+        </div>
+        <button class="horror-reset" id="horror-reset" type="button">처음부터 다시하기</button>
+      </div>
     </section>
   </main>
 
@@ -527,6 +693,189 @@
       });
 
       resetGame();
+    })();
+  </script>
+  <script>
+    (() => {
+      const sceneElement = document.querySelector("#horror-scene");
+      if (!sceneElement) return;
+
+      const count = document.querySelector("#horror-count");
+      const location = document.querySelector("#horror-location");
+      const chapterTitle = document.querySelector("#horror-chapter");
+      const storyText = document.querySelector("#horror-text");
+      const whisper = document.querySelector("#horror-whisper");
+      const choicesElement = document.querySelector("#horror-choices");
+      const followup = document.querySelector("#horror-followup");
+      const continueButton = document.querySelector("#horror-continue");
+      const progress = document.querySelector("#horror-progress");
+      const progressMeter = progress.parentElement;
+      const ending = document.querySelector("#horror-ending");
+      const endingTitle = document.querySelector("#horror-ending-title");
+      const endingText = document.querySelector("#horror-ending-text");
+      const restartButton = document.querySelector("#horror-reset");
+
+      const chapters = [
+        {
+          place: "23:48 · 지하철 3번 승강장",
+          title: "막차가 떠난 플랫폼",
+          text: () => "막차의 불빛이 터널 끝으로 사라진다. 닫힌 승강장 문에 비친 당신의 모습 뒤로, 금 간 흰 가면을 쓴 살인마가 서 있다.\n돌아보자 플랫폼은 텅 비어 있다. 다시 유리를 보면, 그는 한 걸음 더 가까워져 있다.",
+          whisper: "스피커에서 당신의 목소리가 흘러나온다. “이번 역은… 당신의 뒤입니다.”",
+          choices: [
+            { text: "불이 켜진 역무실로 달려가 유리문을 두드린다", result: "역무원이 문을 열려다 멈칫한다. CCTV 화면 속에는 당신만 보인다. 역무원은 그래도 비상문을 열어 준다.", effect: { help: 1, clues: 1 }, path: "office" },
+            { text: "기둥 뒤에 숨고, 그림자가 지나갈 때까지 숨을 죽인다", result: "발소리가 가까워진다. 멈춘다. 당신이 숨을 참자, 발소리도 다시 숨을 쉰다.", effect: { escape: 1, danger: 1 }, path: "pillar" },
+            { text: "출구 표지판을 따라 계단으로 뛰어간다", result: "계단 위 비상등이 깜빡인다. 아래에서 들리는 발소리는 뛰지 않는데도 당신을 따라잡는다.", effect: { escape: 2 }, path: "stairs" }
+          ]
+        },
+        {
+          place: "23:51 · 개찰구 너머",
+          title: "개찰구에 찍힌 두 번째 그림자",
+          text: (state) => {
+            if (state.path === "office") return "역무실을 나서자 직원이 유리문을 잠근다. 잠금 장치가 내려가는 순간, 안쪽 모니터 하나가 혼자 켜진다. 화면에는 방금 떠난 당신의 뒷모습이 비친다.";
+            if (state.path === "pillar") return "기둥에서 나왔는데 옷자락이 젖어 있다. 천장에서는 물이 떨어지지 않는다. 개찰구 너머, 가면 쓴 사람이 당신이 있던 기둥을 바라본다.";
+            return "계단을 다 올랐지만 출구 문은 잠겨 있다. 손잡이의 안쪽에서 누군가 천천히 세 번 두드린다.";
+          },
+          whisper: "역무원 무전기에서 잡음이 섞인 목소리가 들린다. “제가 지금… 어디에 있죠?”",
+          choices: [
+            { text: "비상전화로 현재 위치를 알리고 도움을 요청한다", result: "교환원이 침착하게 위치를 확인한다. 연결음이 이어지는 동안, 멀리서 잠긴 문이 한 번 흔들린다.", effect: { help: 2, clues: 1 } },
+            { text: "천장의 CCTV를 찾아 화면의 시간과 위치를 확인한다", result: "모니터의 시간이 23:51에서 멈췄다. 영상에는 가면 쓴 사람이 찍혀 있지만, 당신이 지나간 장면은 없다.", effect: { clues: 2, danger: 1 } },
+            { text: "개찰구 대신 불이 켜진 계단 쪽으로 조용히 돌아간다", result: "발자국을 세며 움직인다. 하나, 둘, 셋. 당신의 발소리 뒤에 똑같은 박자가 하나 더 붙는다.", effect: { escape: 1, clues: 1 } }
+          ]
+        },
+        {
+          place: "23:54 · 지하 연결 통로",
+          title: "반대편에서 들리는 발소리",
+          text: (state) => state.clues >= 2
+            ? "CCTV 화면에 찍힌 사람은 코트 소매 끝을 세 번 접고 있었다. 연결 통로 끝, 어둠 속 소매가 천천히 세 번 접힌다. 화면 속 장면과 똑같이."
+            : "통로의 형광등이 하나씩 꺼진다. 꺼지는 빛을 따라가던 중, 당신의 그림자만 반대 방향으로 걷기 시작한다.",
+          whisper: "휴대전화 화면에 발신자 표시 없이 문자가 도착한다. “뒤돌아보지 마. 나도 네 뒤에 있어.”",
+          choices: [
+            { text: "믿을 수 있는 사람에게 위치를 보내고 통화 연결을 유지한다", result: "상대가 당신의 위치를 확인하고 통화를 끊지 않는다. 수화기 너머로 낯선 숨소리가 들리자, 상대가 조용히 경찰에 연락한다.", effect: { help: 2, escape: 1 } },
+            { text: "비상등이 켜진 넓은 통로를 따라 사람이 있는 곳으로 향한다", result: "밝은 통로에 들어서자 발소리가 끊긴다. 안심한 순간, 유리 벽에 비친 가면이 당신과 똑같이 고개를 든다.", effect: { escape: 2 } },
+            { text: "역 구내 방송 장치에 접근해 도움을 요청한다", result: "마이크를 잡자 스피커가 먼저 열린다. 잡음 너머로 누군가 당신의 이름을 또박또박 부른다.", effect: { clues: 1, danger: 1 } }
+          ]
+        },
+        {
+          place: "23:57 · 잠긴 출구",
+          title: "문 너머에서 내 이름을 부른다",
+          text: (state) => state.help >= 2
+            ? "전화기 너머에서 “도착했어”라는 말이 들린다. 그런데 문 건너편에서도 똑같은 목소리가 들린다. 두 목소리의 숨 쉬는 간격까지 같다."
+            : "바깥 공기가 들어오는 출구 앞이다. 문은 잠겨 있고, 손잡이가 천천히 돌아간다. 당신 쪽에서 만진 적은 없다.",
+          whisper: "가면에 난 금 사이로 검은 어둠만 보인다. 그는 입을 움직이지 않았는데, 목소리는 바로 귓가에서 들린다.",
+          choices: [
+            { text: "비상벨을 누르고 밝은 곳을 향해 계속 이동한다", result: "경보음이 역 안을 울린다. 가면 쓴 사람은 처음으로 멈춰 선다. 멀리서 여러 사람의 발소리가 다가온다.", effect: { escape: 2, help: 1 } },
+            { text: "지금까지 확인한 단서를 신고 전화로 전달한다", result: "시간, 위치, CCTV 기록을 차분히 전한다. 교환원은 잠시 침묵한 뒤 말한다. “그 역은 6년 전에 폐쇄됐습니다.”", effect: { help: 2, clues: 1 } },
+            { text: "불 꺼진 관리실에 숨고 문을 잠근다", result: "문을 잠그자 손잡이가 멈춘다. 하지만 방 안의 오래된 전화기가 울린다. 수화기 너머에서, 당신이 방금 한 말이 다시 들린다.", effect: { clues: 1, danger: 2 } }
+          ]
+        },
+        {
+          place: "00:00 · 마지막 선택",
+          title: "문이 열리기 직전",
+          text: (state) => state.clues >= 3
+            ? "가면 쓴 사람의 그림자가 문 아래로 길게 들어온다. 수집한 기록과 시간이 머릿속에서 맞물린다. 이 역의 방송은 오래전에 끊겼다. 방금 들린 목소리는 어디서 온 걸까?"
+            : "바깥 문이 손가락 한 마디만큼 열린다. 멀리 파란 불빛이 번쩍인다. 뒤에서는 발소리가 멈춘다. 침묵이, 발소리보다 더 가까이 다가온다.",
+          whisper: "가면 뒤의 목소리가 속삭인다. “하나만 골라. 문은 오래 열려 있지 않아.”",
+          choices: [
+            { text: "비상전화에 위치를 알리고, 구조가 올 때까지 밝은 곳으로 이동한다", result: "교환원이 통화를 유지한다. 닫힌 출구 밖에서 사이렌이 울리고, 금이 간 가면이 어둠 속으로 물러난다.", ending: { title: "결말 · 새벽의 사이렌", text: "구조대가 당신을 안전한 곳으로 데려간다. 역 CCTV에는 빈 플랫폼만 남아 있다. 마지막 프레임, 유리문 안쪽에 금 간 가면이 조용히 서 있다." } },
+            { text: "문을 열고 불 켜진 거리와 사람들 쪽으로 달린다", result: "차가운 밤공기와 가로등 불빛이 얼굴에 닿는다. 편의점 문이 열리고, 누군가 안에서 당신을 부른다.", ending: { title: "결말 · 불 켜진 거리", text: "당신은 사람들 사이로 들어가 살아남는다. 경찰이 역을 확인했을 때 그곳은 텅 비어 있었다. 다음 날, 휴대전화엔 보낸 적 없는 사진 한 장이 도착한다. 사진에는 당신의 뒷모습과, 바로 뒤의 긴 그림자가 찍혀 있다." } },
+            { text: "수집한 기록을 전송하고, 역 안의 모든 비상등을 켠다", result: "화면과 경보등이 한꺼번에 켜진다. 가면의 금이 빛을 받아 선명해지고, 스피커는 마지막으로 한 번 숨을 들이쉰다.", ending: { title: "결말 · 기록에 남은 얼굴", text: "수사팀은 당신이 보낸 기록을 따라 역 안에 숨겨진 통로를 찾는다. 새벽 뉴스는 용의자가 체포됐다고 전한다. 하지만 압수한 가면의 안쪽에는, 당신의 이름이 새겨져 있다." } },
+            { text: "문 너머에서 내 이름을 부르는 목소리를 따라간다", result: "문 너머의 목소리가 당신의 목소리와 겹친다. 발소리가 하나씩 멀어지고, 플랫폼 시계가 다시 움직이기 시작한다.", ending: { title: "결말 · 다음 막차", text: "다음 날 아침, 막차는 정시에 출발한다. 승객 한 명이 창가에 앉아 있다. 금이 간 흰 가면을 무릎에 올려놓고, 당신의 목소리로 안내 방송을 흥얼거린다." } }
+          ]
+        }
+      ];
+
+      const state = {
+        chapterIndex: 0,
+        help: 0,
+        escape: 0,
+        clues: 0,
+        danger: 0,
+        path: "",
+        finished: false
+      };
+
+      function renderChapter() {
+        const chapter = chapters[state.chapterIndex];
+        count.textContent = `결정 ${state.chapterIndex + 1} / ${chapters.length}`;
+        location.textContent = chapter.place;
+        chapterTitle.textContent = chapter.title;
+        storyText.textContent = chapter.text(state);
+        whisper.textContent = chapter.whisper;
+        sceneElement.dataset.distance = String(state.chapterIndex);
+        progress.style.width = `${(state.chapterIndex / chapters.length) * 100}%`;
+        progressMeter.setAttribute("aria-valuenow", String(state.chapterIndex));
+        choicesElement.replaceChildren();
+        followup.classList.remove("visible");
+        followup.textContent = "";
+        continueButton.classList.remove("visible");
+        ending.classList.remove("visible");
+
+        chapter.choices.forEach((choice, index) => {
+          const button = document.createElement("button");
+          button.className = "horror-choice";
+          button.type = "button";
+          button.dataset.letter = String.fromCharCode(65 + index);
+          button.textContent = choice.text;
+          button.addEventListener("click", () => selectChoice(choice, button));
+          choicesElement.append(button);
+        });
+      }
+
+      function selectChoice(choice, selectedButton) {
+        if (state.finished) return;
+        for (const [key, value] of Object.entries(choice.effect || {})) {
+          if (key === "path") state.path = value;
+          else if (Object.prototype.hasOwnProperty.call(state, key)) state[key] += value;
+        }
+        for (const button of choicesElement.querySelectorAll("button")) {
+          button.disabled = true;
+        }
+        selectedButton.classList.add("selected");
+        followup.textContent = choice.result;
+        followup.classList.add("visible");
+
+        if (choice.ending) {
+          state.finished = true;
+          progress.style.width = "100%";
+          progressMeter.setAttribute("aria-valuenow", String(chapters.length));
+          count.textContent = "결정 완료";
+          endingTitle.textContent = choice.ending.title;
+          endingText.textContent = choice.ending.text;
+          ending.classList.add("visible");
+          restartButton.classList.add("visible");
+          return;
+        }
+
+        count.textContent = `결정 ${state.chapterIndex + 1} 완료`;
+        continueButton.classList.add("visible");
+      }
+
+      function resetStory() {
+        state.chapterIndex = 0;
+        state.help = 0;
+        state.escape = 0;
+        state.clues = 0;
+        state.danger = 0;
+        state.path = "";
+        state.finished = false;
+        progress.style.width = "0";
+        progressMeter.setAttribute("aria-valuenow", "0");
+        restartButton.classList.remove("visible");
+        renderChapter();
+      }
+
+      continueButton.addEventListener("click", () => {
+        if (state.finished || state.chapterIndex >= chapters.length - 1) return;
+        state.chapterIndex += 1;
+        renderChapter();
+      });
+
+      restartButton.addEventListener("click", () => {
+        resetStory();
+        sceneElement.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+
+      resetStory();
     })();
   </script>
 </body>

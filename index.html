@@ -91,7 +91,7 @@
     .store-scene {
       position: relative;
       display: flex;
-      min-height: 182px;
+      min-height: 260px;
       align-items: center;
       justify-content: space-between;
       overflow: hidden;
@@ -100,6 +100,7 @@
         linear-gradient(90deg, transparent 49.8%, rgb(255 255 255 / 3%) 50%, transparent 50.2%),
         linear-gradient(0deg, #242721 0 16%, transparent 16%),
         repeating-linear-gradient(90deg, transparent 0 105px, rgb(255 255 255 / 3%) 106px 107px),
+        radial-gradient(ellipse at 74% 40%, rgb(137 111 67 / 17%), transparent 35%),
         linear-gradient(145deg, #34382c, #222622 55%, #30291f);
       border-bottom: 1px solid var(--line);
     }
@@ -107,8 +108,8 @@
     .store-scene::before {
       position: absolute;
       top: 24px;
-      right: 28%;
-      left: 28%;
+      right: 21%;
+      left: 21%;
       height: 34px;
       border: 1px solid rgb(211 255 99 / 23%);
       border-radius: 5px;
@@ -119,26 +120,45 @@
 
     .scene-label { z-index: 1; align-self: flex-start; color: #c1c8b9; font-size: 10px; font-weight: 700; letter-spacing: 1.4px; }
     .scene-label span { display: block; margin-top: 5px; color: #899186; font-size: 10px; font-weight: 400; letter-spacing: 0; }
-    .customer { z-index: 1; display: flex; align-items: center; gap: 13px; margin-top: 22px; }
-    .avatar {
-      display: grid;
-      width: 66px;
-      height: 66px;
-      place-items: center;
-      background: #f2b48a;
-      border: 4px solid rgb(255 255 255 / 10%);
-      border-radius: 22px 22px 18px 18px;
-      font-size: 39px;
-      filter: drop-shadow(0 8px 12px rgb(0 0 0 / 25%));
+    .customer { position: absolute; z-index: 1; right: 16%; bottom: 0; width: 190px; height: 238px; }
+    .customer-portrait {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 8px 13px rgb(0 0 0 / 32%));
     }
 
-    .customer-copy { max-width: 200px; }
+    .customer-portrait .brow, .customer-portrait .mouth { transition: d .25s ease, opacity .2s ease; }
+    .customer-portrait .mouth { opacity: 0; }
+    .customer-portrait[data-mood="angry"] .brow { stroke: #493126; }
+    .customer-portrait[data-mood="angry"] .mouth-angry { opacity: 1; }
+    .customer-portrait[data-mood="manager"] .brow { stroke: #513b31; }
+    .customer-portrait[data-mood="manager"] .mouth-neutral { opacity: 1; }
+    .customer-portrait[data-mood="relieved"] .brow { stroke: #513b31; }
+    .customer-portrait[data-mood="relieved"] .mouth-relieved { opacity: 1; }
+    .customer-portrait[data-mood="tense"] .brow { stroke: #493126; }
+    .customer-portrait[data-mood="tense"] .mouth-tense { opacity: 1; }
+
+    .customer-copy {
+      position: absolute;
+      left: -92px;
+      bottom: 16px;
+      width: 105px;
+      padding: 7px 9px;
+      background: rgb(19 22 20 / 88%);
+      border: 1px solid rgb(255 255 255 / 12%);
+      border-radius: 8px;
+    }
+
     .customer-name { color: #fff; font-size: 13px; font-weight: 800; }
     .customer-role { color: #c6cbbf; font-size: 10px; }
     .speech {
-      position: relative;
+      position: absolute;
       z-index: 1;
-      max-width: 48%;
+      top: 79px;
+      left: 4%;
+      width: min(43%, 310px);
       padding: 11px 14px;
       color: #f2eee7;
       background: #171a18;
@@ -251,17 +271,24 @@
       .shell { width: min(100% - 26px, 1120px); }
       header { height: 64px; }
       main { padding-top: 26px; }
-      .store-scene { min-height: 160px; padding: 19px 15px; }
-      .avatar { width: 54px; height: 54px; font-size: 32px; }
-      .customer { gap: 9px; }
-      .customer-copy { max-width: 112px; }
-      .speech { max-width: 48%; padding: 9px 10px; font-size: 10px; }
+      .store-scene { min-height: 224px; padding: 19px 15px; }
+      .customer { right: 12%; width: 151px; height: 195px; }
+      .customer-copy { left: -73px; bottom: 12px; width: 92px; padding: 6px 7px; }
+      .customer-name { font-size: 11px; }
+      .customer-role { font-size: 9px; }
+      .speech { top: 77px; left: 4%; width: 45%; padding: 9px 10px; font-size: 10px; }
       .conversation { min-height: 250px; padding: 15px 13px; }
       .composer { padding: 13px; }
       .side-column { grid-template-columns: 1fr; }
       .side-card:last-child { grid-column: auto; }
       .suggestions { grid-template-columns: 1fr; }
       .shift-pill { padding: 5px 8px; font-size: 10px; }
+    }
+
+    @media (max-width: 380px) {
+      .customer { right: 9%; width: 137px; height: 181px; }
+      .customer-copy { left: -68px; width: 82px; }
+      .speech { width: 46%; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -290,7 +317,49 @@
         <div class="store-scene" aria-label="늦은 밤 편의점 계산대">
           <div class="scene-label">24H · CONVENIENCE STORE<span>냉장고 모터 소리만 웅웅거린다.</span></div>
           <div class="customer">
-            <div class="avatar" id="customer-avatar" aria-hidden="true">😠</div>
+            <svg class="customer-portrait" id="customer-avatar" data-mood="angry" viewBox="0 0 200 260" role="img" aria-label="화를 내며 편의점 계산대를 바라보는 중년 남성 손님">
+              <defs>
+                <linearGradient id="shirt" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0" stop-color="#556b68"/>
+                  <stop offset="1" stop-color="#263d3d"/>
+                </linearGradient>
+                <linearGradient id="skin" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0" stop-color="#f2c39f"/>
+                  <stop offset="1" stop-color="#ca9070"/>
+                </linearGradient>
+                <linearGradient id="hair" x1="0" x2="0.9" y1="0" y2="1">
+                  <stop offset="0" stop-color="#46403b"/>
+                  <stop offset="1" stop-color="#201e1c"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="101" cy="254" rx="78" ry="12" fill="#121511" opacity=".45"/>
+              <path d="M37 180c4-26 20-40 48-47l16-12 17 1 16 11c28 7 44 24 48 53l7 74H19l8-58c2-9 5-16 10-22Z" fill="url(#shirt)"/>
+              <path d="M42 169c-16 8-25 23-28 48l-4 23c-1 8 4 14 12 15 7 1 12-4 14-10l13-42 14-22-21-12Z" fill="url(#shirt)"/>
+              <path d="M160 169c16 8 25 23 28 48l4 23c1 8-4 14-12 15-7 1-12-4-14-10l-13-42-14-22 21-12Z" fill="url(#shirt)"/>
+              <path d="m60 180 38 29c5 4 12 4 17 0l38-29 12 14-37 34c-12 11-31 11-43 0l-37-34 12-14Z" fill="#d4a080"/>
+              <path d="m81 132 1 23c1 12 9 21 19 21s18-9 19-21l1-23H81Z" fill="url(#skin)"/>
+              <path d="M61 155c10 9 23 14 39 14s29-5 39-14l-11-18H73l-12 18Z" fill="#e1e4dc"/>
+              <path d="m79 144 21 23 21-23 13 13-21 25c-7 8-19 8-26 0l-21-25 13-13Z" fill="#354c4b"/>
+              <path d="M56 59c0-31 19-50 45-50 30 0 48 21 48 53v25c0 34-20 57-48 57-28 0-48-23-48-57V59Z" fill="url(#skin)"/>
+              <path d="M54 68c-9-33 10-61 36-65 28-5 57 9 61 39-11-8-19-20-24-30-13 15-39 24-68 23l-5 33-10 5 10 5v-10Z" fill="url(#hair)"/>
+              <path d="M60 40c19 4 45-3 63-17 4 10 13 20 24 27" fill="none" stroke="#514942" stroke-linecap="round" stroke-width="8"/>
+              <ellipse cx="54" cy="84" rx="8" ry="12" fill="#d49777"/>
+              <ellipse cx="147" cy="84" rx="8" ry="12" fill="#d49777"/>
+              <path d="M69 70c9-7 20-7 29-1" fill="none" stroke="#493126" stroke-linecap="round" stroke-width="5" class="brow"/>
+              <path d="M105 69c10-7 21-6 29 1" fill="none" stroke="#493126" stroke-linecap="round" stroke-width="5" class="brow"/>
+              <path d="M70 84c5-4 12-4 17 0" fill="none" stroke="#382d29" stroke-linecap="round" stroke-width="3"/>
+              <path d="M112 84c5-4 12-4 17 0" fill="none" stroke="#382d29" stroke-linecap="round" stroke-width="3"/>
+              <ellipse cx="79" cy="85" rx="2.5" ry="3" fill="#292522"/>
+              <ellipse cx="121" cy="85" rx="2.5" ry="3" fill="#292522"/>
+              <path d="M99 81c-1 11-6 20-7 23 3 3 7 4 11 2" fill="none" stroke="#b8775c" stroke-linecap="round" stroke-width="3"/>
+              <path d="M78 112c12-10 32-10 44 0-12 7-32 7-44 0Z" fill="#693b35" class="mouth mouth-angry"/>
+              <path d="M82 112c10 3 25 3 36 0" fill="none" stroke="#96584a" stroke-linecap="round" stroke-width="3" class="mouth mouth-neutral"/>
+              <path d="M82 115c10-3 25-3 36 1" fill="none" stroke="#96584a" stroke-linecap="round" stroke-width="3" class="mouth mouth-relieved"/>
+              <path d="M83 112c10-4 23-4 34 0" fill="none" stroke="#693b35" stroke-linecap="round" stroke-width="4" class="mouth mouth-tense"/>
+              <path d="m101 173 1 39" fill="none" stroke="#253a38" stroke-width="2" opacity=".7"/>
+              <circle cx="102" cy="208" r="3" fill="#d1c5a5"/>
+              <path d="m36 184 19 14m109-14-19 14" fill="none" stroke="#75847b" stroke-linecap="round" stroke-width="3" opacity=".8"/>
+            </svg>
             <div class="customer-copy">
               <div class="customer-name">박 손님</div>
               <div class="customer-role">목소리가 점점 커지고 있다</div>
@@ -365,11 +434,17 @@
       const trustMeter = document.querySelector("#trust-meter");
       const objectiveText = document.querySelector("#objective-text");
       const sceneLine = document.querySelector("#scene-line");
-      const avatar = document.querySelector("#customer-avatar");
+      const customerPortrait = document.querySelector("#customer-avatar");
       const ending = document.querySelector("#ending");
       const endingTitle = document.querySelector("#ending-title");
       const endingCopy = document.querySelector("#ending-copy");
       const restartButton = document.querySelector("#restart-button");
+      const customerMoodLabels = {
+        angry: "화를 내며 편의점 계산대를 바라보는 중년 남성 손님",
+        manager: "점점 진정하며 편의점 직원을 바라보는 중년 남성 손님",
+        relieved: "안도하며 편의점 직원을 바라보는 중년 남성 손님",
+        tense: "긴장한 표정으로 편의점 계산대를 바라보는 중년 남성 손님"
+      };
 
       const initialCustomerLine = "이거 1+1이라며요? 계산은 왜 두 개 다 받아요? 장난해요?";
       const storyBeats = [
@@ -378,6 +453,11 @@
         "하, 말은 잘하시네. 그래서 지금 환불해 줄 거예요, 말 거예요?",
         "…좋아요. 이제 어떻게 할 건지 확실히 말해 봐요."
       ];
+
+      function setCustomerMood(mood) {
+        customerPortrait.dataset.mood = mood;
+        customerPortrait.setAttribute("aria-label", customerMoodLabels[mood]);
+      }
 
       let state;
 
@@ -392,7 +472,7 @@
         suggestions.forEach((button) => { button.disabled = false; });
         ending.classList.remove("visible");
         sceneLine.textContent = initialCustomerLine;
-        avatar.textContent = "😠";
+        setCustomerMood("angry");
         updateStatus();
         input.focus();
       }
@@ -505,22 +585,22 @@
           title = "매니저와 함께 마무리";
           copy = "매니저가 도착해 행사 조건과 영수증을 확인했다. 응대는 기록으로 남았고, 당신은 혼자서 감당하지 않아도 됐다.";
           lastLine = "매니저 오셨네요. 그럼 영수증부터 다시 확인해 주세요. 아까는 좀… 목소리가 컸네요.";
-          avatar.textContent = "😶";
+          setCustomerMood("manager");
         } else if (state.trust >= 68 && state.anger <= 48) {
           title = "차분하게 해결";
           copy = "행사 조건을 함께 확인하고 계산을 바로잡았다. 손님은 투덜거리면서도 고개를 끄덕였고, 매장은 다시 조용해졌다.";
           lastLine = "…행사 조건을 내가 잘못 봤나 보네요. 확인해 줘서 고마워요. 아까 소리친 건 미안해요.";
-          avatar.textContent = "😳";
+          setCustomerMood("relieved");
         } else if (state.anger >= 78) {
           title = "대화 중단, 안전이 먼저";
           copy = "언성이 더 높아지자 응대를 멈추고 매니저에게 도움을 요청했다. 안전을 지키는 것도 좋은 마무리다.";
           lastLine = "…알겠어요. 매니저랑 얘기하죠. 더 언성 높이고 싶진 않아요.";
-          avatar.textContent = "😤";
+          setCustomerMood("tense");
         } else {
           title = "서로 한발 물러서기";
           copy = "완벽한 합의는 아니었지만, 필요한 확인과 안내를 마쳤다. 당신은 다음 손님을 위해 계산대를 정리했다.";
           lastLine = "알았어요. 오늘은 여기까지 할게요. 다음엔 행사 안내를 좀 더 잘 보이게 해 주세요.";
-          avatar.textContent = "😐";
+          setCustomerMood("manager");
         }
 
         endingTitle.textContent = title;
@@ -541,7 +621,7 @@
         const response = customerReply(reply, signals);
         state.turn += 1;
         sceneLine.textContent = response;
-        avatar.textContent = state.anger >= 76 ? "🤬" : state.anger >= 48 ? "😠" : state.trust >= 65 ? "😟" : "😤";
+        setCustomerMood(state.anger >= 76 ? "angry" : state.anger >= 48 ? "tense" : state.trust >= 65 ? "relieved" : "manager");
         updateStatus();
 
         if (state.turn >= 4) {

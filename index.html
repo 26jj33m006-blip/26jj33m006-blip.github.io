@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#181427">
+  <meta name="description" content="월요일로부터 지구를 지켜라! 눌러서 지구를 돌리고, 우주 최악의 월요일을 살아남는 병맛 미니게임.">
+  <title>월요일 방어본부 — 지구를 굴려라!</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #181427;
+      --panel: #24203a;
+      --line: #45405e;
+      --paper: #fff9eb;
+      --muted: #bbb5d0;
+      --pink: #ff76b7;
+      --yellow: #ffe66d;
+      --blue: #70dcff;
+      --green: #94f29b;
+      --danger: #ff7979;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      color: var(--paper);
+      background:
+        radial-gradient(ellipse at 50% -10%, rgb(120 77 191 / 24%), transparent 50%),
+        radial-gradient(circle at 8% 41%, rgb(112 220 255 / 9%) 0 2px, transparent 3px),
+        radial-gradient(circle at 91% 68%, rgb(255 230 109 / 10%) 0 2px, transparent 3px),
+        var(--ink);
+      font-family: "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.55;
+    }
+
+    button { font: inherit; }
+    button:focus-visible, a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 4px; }
+    .wrap { width: min(1120px, calc(100% - 36px)); margin-inline: auto; }
+    header { display: flex; height: 72px; align-items: center; justify-content: space-between; border-bottom: 1px solid rgb(255 255 255 / 10%); }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--paper); font-size: 15px; font-weight: 900; text-decoration: none; letter-spacing: -.3px; }
+    .brand-mark { display: grid; width: 35px; height: 35px; place-items: center; color: var(--ink); background: var(--yellow); border-radius: 12px; font-size: 20px; transform: rotate(-8deg); }
+    .header-note { color: var(--muted); font-size: 11px; }
+
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: 410px;
+      grid-template-columns: 1fr .85fr;
+      align-items: center;
+      overflow: hidden;
+      margin: 28px 0 20px;
+      padding: clamp(24px, 5vw, 58px);
+      background:
+        linear-gradient(115deg, rgb(36 32 58 / 97%) 0%, rgb(36 32 58 / 93%) 48%, rgb(43 37 67 / 45%) 100%),
+        repeating-linear-gradient(0deg, transparent 0 38px, rgb(255 255 255 / 3%) 39px 40px),
+        repeating-linear-gradient(90deg, transparent 0 38px, rgb(255 255 255 / 3%) 39px 40px),
+        #302845;
+      border: 1px solid #554b70;
+      border-radius: 25px;
+      box-shadow: 0 26px 90px rgb(0 0 0 / 28%);
+    }
+
+    .hero-copy { position: relative; z-index: 2; }
+    .eyebrow { color: var(--blue); font-size: 10px; font-weight: 900; letter-spacing: 2.4px; }
+    h1 { margin: 12px 0; font-size: clamp(43px, 7vw, 78px); font-weight: 1000; letter-spacing: -4px; line-height: 1.02; }
+    h1 .accent { color: var(--yellow); }
+    .hero-copy p { max-width: 445px; margin: 0; color: #d3cde1; font-size: 14px; }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 23px; }
+    .hero-stats span { padding: 6px 10px; color: #eee8ff; background: rgb(255 255 255 / 6%); border: 1px solid rgb(255 255 255 / 12%); border-radius: 99px; font-size: 10px; }
+    .start-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      padding: 13px 19px;
+      color: #20192d;
+      background: var(--yellow);
+      border: 0;
+      border-radius: 11px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 950;
+      box-shadow: 0 5px 0 #c4a933;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+    .start-button:hover { box-shadow: 0 2px 0 #c4a933; transform: translateY(3px); }
+    .hero-art { position: absolute; inset: 0 0 0 52%; }
+    .planet { position: absolute; top: 50%; left: 52%; width: clamp(185px, 30vw, 310px); aspect-ratio: 1; background: radial-gradient(circle at 34% 26%, #d7ff9a 0 3%, transparent 4%), radial-gradient(circle at 69% 61%, #aaf174 0 5%, transparent 6%), radial-gradient(circle at 43% 72%, #ff9a82 0 4%, transparent 5%), radial-gradient(circle at 36% 32%, #93e680, #44ac83 61%, #26745f); border: 7px solid rgb(255 255 255 / 18%); border-radius: 50%; box-shadow: inset -25px -20px 0 rgb(15 56 60 / 26%), 0 0 80px rgb(112 220 255 / 19%); transform: translate(-50%, -39%); }
+    .planet::before, .planet::after { position: absolute; content: ""; background: #347b72; }
+    .planet::before { top: 22%; left: 25%; width: 22%; height: 12%; border-radius: 54% 46% 62% 38%; transform: rotate(-24deg); }
+    .planet::after { right: 21%; bottom: 23%; width: 19%; height: 15%; border-radius: 45% 55% 37% 63%; transform: rotate(20deg); }
+    .earth-face { position: absolute; z-index: 1; top: 34%; left: 35%; display: flex; width: 31%; justify-content: space-between; font-size: clamp(23px, 4vw, 39px); font-weight: 900; }
+    .earth-mouth { position: absolute; z-index: 1; top: 50%; left: 43%; width: 16%; height: 12%; border: 5px solid #193849; border-top: 0; border-radius: 0 0 50% 50%; }
+    .planet-ring { position: absolute; top: 50%; left: 52%; width: clamp(260px, 43vw, 430px); height: 90px; border: 5px solid rgb(255 230 109 / 80%); border-radius: 50%; box-shadow: 0 0 22px rgb(255 230 109 / 36%), inset 0 0 16px rgb(255 230 109 / 18%); transform: translate(-50%, -5%) rotate(-18deg); }
+    .ufo { position: absolute; top: 19%; right: 10%; z-index: 2; font-size: clamp(45px, 7vw, 74px); filter: drop-shadow(0 10px 12px rgb(0 0 0 / 26%)); transform: rotate(-12deg); animation: hover 2.8s ease-in-out infinite; }
+    .star { position: absolute; color: var(--yellow); font-size: 22px; animation: twinkle 1.8s ease-in-out infinite alternate; }
+    .star.one { top: 20%; left: 12%; }
+    .star.two { top: 74%; left: 18%; animation-delay: .6s; }
+    .star.three { top: 23%; right: 6%; animation-delay: .3s; }
+    @keyframes hover { 50% { transform: translateY(-10px) rotate(4deg); } }
+    @keyframes twinkle { to { opacity: .35; transform: scale(.68) rotate(25deg); } }
+
+    .game-layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 17px; align-items: start; scroll-margin-top: 16px; }
+    .game-card, .info-card { overflow: hidden; background: var(--panel); border: 1px solid var(--line); border-radius: 17px; }
+    .game-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 16px 19px; background: #292541; border-bottom: 1px solid var(--line); }
+    .game-title { font-size: 13px; font-weight: 900; }
+    .round-pill { padding: 5px 9px; color: var(--yellow); background: #383451; border: 1px solid #56516f; border-radius: 99px; font-size: 10px; font-weight: 800; white-space: nowrap; }
+    .scene { position: relative; display: grid; min-height: 260px; place-items: center; overflow: hidden; padding: 26px; background: radial-gradient(ellipse at 50% 105%, rgb(255 118 183 / 20%), transparent 38%), radial-gradient(ellipse at 50% 100%, #38324a, #1d1b2b 67%); }
+    .scene::before { position: absolute; right: 8%; bottom: 20px; left: 8%; height: 2px; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 17%), transparent); content: ""; }
+    .scene::after { position: absolute; top: 0; right: 12%; left: 12%; height: 1px; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 12%), transparent); content: ""; }
+    .scene-label { position: absolute; top: 15px; left: 17px; color: #b8b2ca; font-size: 9px; font-weight: 800; letter-spacing: 1.2px; }
+    .crisis { position: relative; z-index: 2; width: min(530px, 88%); padding: 17px 19px; text-align: center; background: rgb(27 24 43 / 94%); border: 1px solid #5b5270; border-radius: 16px; box-shadow: 0 15px 40px rgb(0 0 0 / 25%); }
+    .crisis-icon { display: block; margin-bottom: 3px; font-size: 33px; }
+    .crisis-title { color: var(--yellow); font-size: 14px; font-weight: 950; }
+    .crisis-copy { margin-top: 5px; color: #eee9f5; font-size: 12px; }
+    .planet-display { position: absolute; right: 8%; bottom: -34px; left: 8%; height: 43px; border-radius: 50% 50% 0 0; background: linear-gradient(180deg, #5bc48d, #287357); box-shadow: 0 -7px 28px rgb(105 238 173 / 20%); }
+    .planet-display::before { position: absolute; top: -22px; left: 16%; width: 16%; height: 32px; border-radius: 50%; background: #82db97; content: ""; }
+    .planet-display::after { position: absolute; top: -13px; right: 22%; width: 13%; height: 23px; border-radius: 50%; background: #82db97; content: ""; }
+    .transcript { display: flex; min-height: 225px; max-height: 270px; flex-direction: column; gap: 9px; overflow-y: auto; padding: 17px 19px; scroll-behavior: smooth; }
+    .message { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; }
+    .message.player { align-items: flex-end; }
+    .message-meta { color: #aaa4bd; font-size: 9px; }
+    .bubble { max-width: min(88%, 600px); padding: 8px 11px; color: #f5f0ff; background: #302c45; border: 1px solid #45405e; border-radius: 4px 11px 11px; font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .message.player .bubble { color: #20192d; background: var(--yellow); border-color: var(--yellow); border-radius: 11px 4px 11px 11px; }
+    .system-note { align-self: center; color: #9791a9; font-size: 9px; text-align: center; }
+    .composer { padding: 14px 17px 16px; background: #1d1a2e; border-top: 1px solid var(--line); }
+    .composer label { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 7px; color: #eee9f5; font-size: 11px; font-weight: 800; }
+    .composer label span { color: #aaa4bd; font-size: 9px; font-weight: 500; }
+    .input-row { display: flex; gap: 8px; align-items: stretch; }
+    textarea { min-width: 0; min-height: 48px; max-height: 100px; flex: 1; resize: vertical; padding: 11px 12px; color: var(--paper); background: #151321; border: 1px solid #4b4564; border-radius: 9px; outline: none; font: inherit; font-size: 12px; }
+    textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgb(112 220 255 / 11%); }
+    textarea::placeholder { color: #858097; }
+    .send-button { min-width: 82px; padding: 0 13px; color: #211a2d; background: var(--pink); border: 0; border-radius: 9px; cursor: pointer; font-size: 12px; font-weight: 950; box-shadow: 0 4px 0 #b34782; }
+    .send-button:hover { filter: brightness(1.09); }
+    .send-button:active { box-shadow: 0 1px 0 #b34782; transform: translateY(3px); }
+    .send-button:disabled { cursor: not-allowed; filter: grayscale(1); opacity: .6; }
+    .composer-hint { margin: 7px 0 0; color: #9892a9; font-size: 9px; }
+    .side-card { position: sticky; top: 14px; padding: 17px; }
+    .side-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 13px; font-size: 12px; font-weight: 950; }
+    .score { color: var(--yellow); font-size: 18px; font-weight: 1000; }
+    .score-note { margin: 1px 0 17px; color: var(--muted); font-size: 10px; }
+    .gauge-label { display: flex; justify-content: space-between; margin: 13px 0 6px; color: #d0cadd; font-size: 10px; }
+    .gauge { height: 8px; overflow: hidden; background: #403b55; border-radius: 99px; }
+    .gauge-fill { height: 100%; background: linear-gradient(90deg, #ffc766, var(--pink)); border-radius: inherit; transition: width .25s ease; }
+    .goal { margin-top: 16px; padding: 11px; color: #dad5e5; background: #2d2941; border: 1px solid #48425f; border-radius: 10px; font-size: 11px; }
+    .goal strong { display: block; margin-bottom: 3px; color: var(--blue); font-size: 10px; }
+    .reset-button { width: 100%; margin-top: 12px; padding: 9px; color: #d8d2e2; background: transparent; border: 1px solid #504a65; border-radius: 9px; cursor: pointer; font-size: 10px; font-weight: 800; }
+    .reset-button:hover { color: var(--yellow); border-color: var(--yellow); }
+    .ending { display: none; margin-top: 12px; padding: 11px; background: #30283f; border: 1px solid #776489; border-radius: 10px; }
+    .ending.visible { display: block; }
+    .ending strong { display: block; color: var(--yellow); font-size: 12px; }
+    .ending p { margin: 4px 0 0; color: #ded8eb; font-size: 10px; }
+    .how-to { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 17px 0 35px; }
+    .tip { padding: 13px 15px; color: #d4cedf; background: rgb(36 32 58 / 70%); border: 1px solid #3b3652; border-radius: 12px; font-size: 10px; }
+    .tip strong { display: block; margin-bottom: 3px; color: var(--yellow); font-size: 11px; }
+    footer { padding: 18px 0 27px; color: #807a93; border-top: 1px solid rgb(255 255 255 / 8%); font-size: 9px; text-align: center; }
+
+    @media (max-width: 760px) {
+      .hero { min-height: 390px; grid-template-columns: 1fr; }
+      .hero-copy { max-width: 68%; }
+      .hero-art { left: 38%; opacity: .75; }
+      .game-layout { grid-template-columns: 1fr; }
+      .side-card { position: static; }
+      .how-to { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 520px) {
+      .wrap { width: min(100% - 24px, 1120px); }
+      header { height: 62px; }
+      .header-note { max-width: 130px; text-align: right; font-size: 9px; }
+      .hero { min-height: 465px; margin-top: 16px; padding: 25px 20px; border-radius: 18px; }
+      .hero-copy { max-width: 100%; align-self: start; }
+      h1 { max-width: 330px; font-size: clamp(43px, 12vw, 58px); letter-spacing: -2.7px; }
+      .hero-copy p { max-width: 310px; font-size: 12px; }
+      .hero-stats { max-width: 300px; margin: 15px 0 18px; }
+      .hero-art { inset: 30% 0 0 32%; opacity: .52; }
+      .planet { top: 69%; left: 60%; width: 210px; }
+      .planet-ring { top: 69%; left: 60%; width: 285px; height: 62px; }
+      .ufo { top: 45%; right: 11%; font-size: 47px; }
+      .start-button { position: relative; z-index: 2; }
+      .game-top { padding: 13px 14px; }
+      .scene { min-height: 235px; padding: 18px 12px; }
+      .crisis { width: 94%; padding: 14px 12px; }
+      .crisis-copy { font-size: 11px; }
+      .transcript { min-height: 195px; padding: 14px 12px; }
+      .composer { padding: 12px; }
+      .send-button { min-width: 70px; padding-inline: 9px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="#home" aria-label="월요일 방어본부 홈">
+      <span class="brand-mark" aria-hidden="true">🛡</span>
+      <span>월요일 방어본부</span>
+    </a>
+    <span class="header-note">인류의 마지막 출근 기록을 저장 중...</span>
+  </header>
+
+  <main class="wrap" id="home">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <span class="eyebrow">A VERY SERIOUS PLANETARY EMERGENCY</span>
+        <h1 id="page-title">월요일로부터<br><span class="accent">지구를</span><br>굴려라!</h1>
+        <p>외계인이 지구를 월요일로 만들려 한다! 지구가 월요일이 되기 전에 클릭해서 최대한 많이 굴려라. 이게 무슨 소린지는 본부장도 모른다.</p>
+        <div class="hero-stats">
+          <span>우주급 헛소리</span>
+          <span>클릭 한 번이면 시작</span>
+          <span>과몰입 권장</span>
+        </div>
+        <button class="start-button" id="start-button" type="button">인류 구하기 <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="star one">✦</span>
+        <span class="star two">✧</span>
+        <span class="star three">✦</span>
+        <div class="ufo">🛸</div>
+        <div class="planet">
+          <div class="earth-face"><span>•</span><span>•</span></div>
+          <div class="earth-mouth"></div>
+        </div>
+        <div class="planet-ring"></div>
+      </div>
+    </section>
+
+    <section class="game-layout" id="game" aria-label="지구 굴리기 게임">
+      <div class="game-card">
+        <div class="game-top">
+          <span class="game-title">🛸 비상 작전: 지구를 굴려라</span>
+          <span class="round-pill" id="round-label">대기 중</span>
+        </div>
+        <div class="scene">
+          <span class="scene-label">우주 방어본부 · 지구 상황판</span>
+          <div class="crisis" aria-live="polite">
+            <span class="crisis-icon" id="crisis-icon">🛸</span>
+            <div class="crisis-title" id="crisis-title">긴급! 외계 월요일 광선 접근 중</div>
+            <div class="crisis-copy" id="crisis-copy">작전 버튼을 눌러 인류의 희망을 깨워라!</div>
+          </div>
+          <div class="planet-display" aria-hidden="true"></div>
+        </div>
+        <div class="transcript" id="transcript" role="log" aria-label="게임 기록" aria-live="polite" aria-relevant="additions"></div>
+        <form class="composer" id="game-form">
+          <label for="action-input">작전 지시 <span>Enter로 전송 · 아무 말이나 가능</span></label>
+          <div class="input-row">
+            <textarea id="action-input" maxlength="160" rows="2" placeholder="예: 지구한테 커피 한 사발 먹이고 뒹굴게 해!" aria-label="작전 지시 입력" required></textarea>
+            <button class="send-button" id="send-button" type="submit">작전!</button>
+          </div>
+          <p class="composer-hint">뭘 입력해도 됩니다. 우주 본부는 대충 알아듣는 척합니다.</p>
+        </form>
+      </div>
+
+      <aside class="info-card side-card" aria-label="게임 상태">
+        <div class="side-heading">인류 생존 현황 <span aria-hidden="true">📋</span></div>
+        <div class="score" id="score">0점</div>
+        <p class="score-note" id="score-note">지구가 아직 월요일을 모릅니다.</p>
+        <div class="gauge-label"><span>월요병 광선 충전</span><strong id="doom-value">0%</strong></div>
+        <div class="gauge" role="meter" aria-label="월요병 광선 충전" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="gauge-fill" id="doom-meter" style="width: 0%"></div>
+        </div>
+        <div class="goal"><strong>오늘의 작전</strong><span id="goal-text">인류의 의욕을 유지하고 지구를 빙글빙글 굴린다.</span></div>
+        <div class="ending" id="ending" aria-live="polite">
+          <strong id="ending-title"></strong>
+          <p id="ending-copy"></p>
+        </div>
+        <button class="reset-button" id="reset-button" type="button">다시 우주 구하기</button>
+      </aside>
+    </section>
+
+    <section class="how-to" aria-label="게임 방법">
+      <div class="tip"><strong>01 · 지시하기</strong>작전 지시에 아무 말이나 적고 외계 본부에 전송한다.</div>
+      <div class="tip"><strong>02 · 상황 보기</strong>말투와 단어에 따라 외계인의 허술한 계획이 바뀐다.</div>
+      <div class="tip"><strong>03 · 살아남기</strong>여섯 번의 작전 후 지구와 월요일의 운명이 결정된다.</div>
+    </section>
+  </main>
+
+  <footer class="wrap">우주 방어본부는 실제 월요일, 지구, 커피와 아무런 관련이 있는 척하지 않습니다.</footer>
+
+  <script>
+    (() => {
+      const form = document.querySelector("#game-form");
+      const input = document.querySelector("#action-input");
+      const sendButton = document.querySelector("#send-button");
+      const transcript = document.querySelector("#transcript");
+      const startButton = document.querySelector("#start-button");
+      const resetButton = document.querySelector("#reset-button");
+      const roundLabel = document.querySelector("#round-label");
+      const scoreElement = document.querySelector("#score");
+      const scoreNote = document.querySelector("#score-note");
+      const doomValue = document.querySelector("#doom-value");
+      const doomMeter = document.querySelector("#doom-meter");
+      const doomGauge = doomMeter.parentElement;
+      const goalText = document.querySelector("#goal-text");
+      const crisisIcon = document.querySelector("#crisis-icon");
+      const crisisTitle = document.querySelector("#crisis-title");
+      const crisisCopy = document.querySelector("#crisis-copy");
+      const ending = document.querySelector("#ending");
+      const endingTitle = document.querySelector("#ending-title");
+      const endingCopy = document.querySelector("#ending-copy");
+
+      const incidents = [
+        { icon: "☕", title: "외계 광선이 카페라테를 감지했다", detail: "경보: 적이 디카페인을 지구의 약점으로 오인 중." },
+        { icon: "🧦", title: "양말 두 짝이 서로를 찾기 시작했다", detail: "연구원들이 감동해서 3분째 관찰만 하고 있다." },
+        { icon: "🦆", title: "우주 오리가 회의실을 점령했다", detail: "오리의 요구 사항은 '빵'. 통역기가 고장 났다." },
+        { icon: "🍞", title: "토스트가 지구 궤도에 진입했다", detail: "잼을 바를지, 인류를 구할지 빨리 결정해야 한다." },
+        { icon: "🪑", title: "의자가 독립 국가를 선포했다", detail: "회전 의자가 대표로 나와서 한 바퀴 돌고 갔다." },
+        { icon: "🐌", title: "우주 최강 달팽이가 출근 중이다", detail: "도착 예정: 목요일. 지구 시간으로는 아직 월요일." }
+      ];
+
+      const replies = {
+        coffee: [
+          "본부: 커피를 발사했습니다! 지구가 카페인으로 두 바퀴 돌았습니다.",
+          "본부: 디카페인인 줄 알고 외계인이 방심했습니다. 작전 성공…인 척!",
+          "본부: 커피가 지구를 추월했습니다. 커피에게 지휘권을 넘길까요?"
+        ],
+        dance: [
+          "외계인: 지구가 춤추는 걸 보고 박수를 쳤다. 광선 조준이 빗나갔다!",
+          "본부: 우주 댄스 배틀이 시작됐다. 지구가 웨이브로 위기를 넘겼다.",
+          "외계인: 저 춤은 무슨 춤이지? 검색하는 동안 공격을 잊었다."
+        ],
+        sleep: [
+          "본부: 모두가 자는 척했더니 외계인이 조용히 문을 닫고 갔다.",
+          "외계인: 지구가 응답하지 않습니다. 내일 다시 전화하겠습니다.",
+          "본부: 낮잠 작전 성공! 단, 본부장도 잠들어 지휘가 비었다."
+        ],
+        threaten: [
+          "외계인: 어… 그런 분위기는 계획에 없는데요. 일단 광선을 끄겠습니다.",
+          "본부: 강한 말에 외계인이 당황했다. 지구는 시간을 벌었다!",
+          "외계인: 지구인 여러분, 진정하시고 고객 만족도 설문에 참여해 주세요."
+        ],
+        question: [
+          "외계인: 질문이 너무 합리적이라 침공 계획서를 다시 읽기 시작했다.",
+          "본부: 적이 설명 자료를 찾는 동안 지구가 몰래 한 바퀴 굴렀다.",
+          "외계인: 잠깐만요, 그건 저희 담당 부서가 아닌데요?"
+        ],
+        random: [
+          "본부: 그 작전은 처음 듣지만, 보고서에는 원래 계획이었다고 적겠다.",
+          "외계인: 뭐라고요? 통역기에 '김치 냉장고'만 계속 뜹니다.",
+          "지구: 당신의 말을 듣고 0.3바퀴 굴렀다. 나쁘지 않은 성과다.",
+          "본부장: 완벽한 작전이다! 방금 작전 이름을 지어냈지만 완벽하다.",
+          "우주 오리: 꽥. 모두가 잠깐 조용해져서 긴장이 풀렸다."
+        ]
+      };
+
+      const outcomes = [
+        { title: "완벽한 승리 (보고서 기준)", copy: "지구가 무사히 살아남았다! 본부는 공로를 작전 지시 덕분이라고 적고 예산은 커피에 썼다." },
+        { title: "지구는 구했지만 월요일은 남았다", copy: "외계인은 물러갔고 월요일은 도착했다. 그래도 지구가 한 바퀴 더 굴렀으니 작은 승리다." },
+        { title: "외계인과 급여 협상 체결", copy: "침공 대신 외계인이 주 4일제를 요구했다. 협상은 다음 월요일로 미뤄졌다." },
+        { title: "지구, 잠깐 휴가를 떠나다", copy: "지구가 스스로 굴러서 우주 휴게소로 갔다. 인류는 단체 채팅방을 만들었다." }
+      ];
+
+      let state;
+
+      function addMessage(role, text, label) {
+        const message = document.createElement("div");
+        message.className = role === "player" ? "message player" : "message";
+        const meta = document.createElement("span");
+        meta.className = "message-meta";
+        meta.textContent = label;
+        const bubble = document.createElement("div");
+        bubble.className = "bubble";
+        bubble.textContent = text;
+        message.append(meta, bubble);
+        transcript.append(message);
+        transcript.scrollTop = transcript.scrollHeight;
+      }
+
+      function addNote(text) {
+        const note = document.createElement("div");
+        note.className = "system-note";
+        note.textContent = text;
+        transcript.append(note);
+        transcript.scrollTop = transcript.scrollHeight;
+      }
+
+      function updateStatus() {
+        const percent = Math.min(100, state.doom);
+        roundLabel.textContent = state.started ? `작전 ${Math.max(1, state.turn)} / 6` : "대기 중";
+        scoreElement.textContent = `${state.score}점`;
+        scoreNote.textContent = state.score >= 30 ? "지구가 제법 잘 굴러갑니다." : state.score > 0 ? "본부장: 뭔가 되는 것 같기도?" : "지구가 아직 월요일을 모릅니다.";
+        doomValue.textContent = `${percent}%`;
+        doomMeter.style.width = `${percent}%`;
+        doomGauge.setAttribute("aria-valuenow", String(percent));
+        doomMeter.style.background = percent >= 75 ? "linear-gradient(90deg, #ffae67, #ff5b83)" : "linear-gradient(90deg, #ffc766, #ff76b7)";
+        if (state.ended) goalText.textContent = "작전 종료! 다시 시작해 우주의 다른 헛소리를 확인하자.";
+        else if (!state.started) goalText.textContent = "인류의 의욕을 유지하고 지구를 빙글빙글 굴린다.";
+        else if (state.doom >= 70) goalText.textContent = "월요병 광선이 과충전됐다! 아무 말이나 해서 긴장을 풀어라.";
+        else if (state.turn >= 4) goalText.textContent = "거의 다 왔다. 작전 지시를 세 번 더 내려라.";
+        else goalText.textContent = "외계인의 계획은 허술하다. 그래도 방심하지 말 것.";
+      }
+
+      function resetGame() {
+        state = { started: false, ended: false, turn: 0, score: 0, doom: 0, lastBranch: "", usedResponses: [] };
+        transcript.replaceChildren();
+        addNote("우주 방어본부 연결 완료 · 커피 머신은 연결되지 않았습니다.");
+        roundLabel.textContent = "대기 중";
+        crisisIcon.textContent = "🛸";
+        crisisTitle.textContent = "긴급! 외계 월요일 광선 접근 중";
+        crisisCopy.textContent = "작전 버튼을 눌러 인류의 희망을 깨워라!";
+        ending.classList.remove("visible");
+        input.value = "";
+        input.disabled = false;
+        sendButton.disabled = false;
+        startButton.disabled = false;
+        updateStatus();
+      }
+
+      function startGame() {
+        if (state.started || state.ended) {
+          document.querySelector("#game").scrollIntoView({ behavior: "smooth" });
+          input.focus();
+          return;
+        }
+        state.started = true;
+        startButton.disabled = true;
+        crisisIcon.textContent = "🌍";
+        crisisTitle.textContent = "지구가 경보를 들은 척했다";
+        crisisCopy.textContent = "본부장: 모두 침착! 방금 커피를 쏟았지만 침착!";
+        addNote("작전 개시 · 이유는 모르지만 지구가 조금씩 돌기 시작했다.");
+        addMessage("alien", "지구 여러분, 월요일 광선을 충전 중입니다. 질문은 고객센터로.", "외계인 · 지금");
+        updateStatus();
+        input.focus();
+      }
+
+      function classify(text) {
+        const normalized = text.toLowerCase();
+        if (/커피|카페인|에너지|라테|라떼|에스프레소/.test(normalized)) return "coffee";
+        if (/춤|댄스|노래|디스코|웨이브|비트/.test(normalized)) return "dance";
+        if (/자|잠|낮잠|수면|꿈|코/.test(normalized)) return "sleep";
+        if (/때려|패버|죽여|부숴|혼내|박살|위협|덤벼/.test(normalized)) return "threaten";
+        if (/[?？]|왜|어떻게|누구|무슨|설명|이유/.test(normalized)) return "question";
+        return "random";
+      }
+
+      function respond(text, branch) {
+        const pool = replies[branch];
+        const unusedReplies = pool.filter((line) => !state.usedResponses.includes(line));
+        const reserveReplies = [
+          "본부: 이 작전은 회의에서 통과된 적 없지만, 결과가 괜찮아 보여 그대로 진행한다.",
+          "외계인: 잠깐, 이게 저희 작전이었나요? 문서에 그렇게 적혀 있네요.",
+          "지구: 당신 말을 들었다. 무슨 뜻인지는 모르겠지만 조금 더 굴러 보겠다.",
+          "본부장: 방금 성공이라고 말했나? 녹음은 못 했지만 보고서에는 쓰겠다.",
+          "외계인: 급한 연락이 와서 잠시 철수합니다. 연락처는 남기지 마세요.",
+          "우주 오리: 꽥! 그 한마디에 작전 회의가 예상보다 평화롭게 끝났다."
+        ];
+        let response;
+        if (unusedReplies.length) {
+          response = unusedReplies[Math.floor(Math.random() * unusedReplies.length)];
+        } else {
+          const unusedReserves = reserveReplies.filter((line) => !state.usedResponses.includes(line));
+          response = unusedReserves[Math.floor(Math.random() * unusedReserves.length)];
+        }
+        state.lastBranch = branch;
+        state.lastResponse = response;
+        state.usedResponses.push(response);
+        return response;
+      }
+
+      function finishGame() {
+        state.ended = true;
+        const outcomeIndex = state.score >= 48 ? 0 : state.doom >= 75 ? 1 : state.score < 20 ? 2 : 3;
+        const outcome = outcomes[outcomeIndex];
+        endingTitle.textContent = outcome.title;
+        endingCopy.textContent = `${outcome.copy} 최종 점수: ${state.score}점.`;
+        ending.classList.add("visible");
+        crisisIcon.textContent = ["🏆", "🌍", "🛸", "🪐"][outcomeIndex];
+        crisisTitle.textContent = outcome.title;
+        crisisCopy.textContent = outcome.copy;
+        addNote(`작전 종료 · ${outcome.title} · ${state.score}점.`);
+        input.disabled = true;
+        sendButton.disabled = true;
+        startButton.disabled = false;
+        updateStatus();
+      }
+
+      function submitCommand(text) {
+        const command = text.trim().slice(0, 160);
+        if (!command || state.ended) return;
+        if (!state.started) startGame();
+
+        addMessage("player", command, `작전 지시 ${state.turn + 1}`);
+        const branch = classify(command);
+        const incident = incidents[state.turn % incidents.length];
+        state.turn += 1;
+        state.doom = Math.min(100, state.doom + (branch === "threaten" ? 7 : branch === "sleep" ? 12 : 16));
+        state.score += branch === "coffee" || branch === "dance" ? 13 : branch === "question" ? 9 : 7;
+        const reply = respond(command, branch);
+        crisisIcon.textContent = incident.icon;
+        crisisTitle.textContent = incident.title;
+        crisisCopy.textContent = `${incident.detail} ${reply}`;
+        addMessage("alien", reply, `우주 본부 · 작전 ${state.turn}`);
+
+        if (state.turn >= 6) {
+          finishGame();
+        } else {
+          addNote(`작전 ${state.turn} 완료 · 지구는 ${branch === "sleep" ? "조는 중" : "아무튼 굴러가는 중"}.`);
+        }
+        updateStatus();
+      }
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        submitCommand(input.value);
+        input.value = "";
+        if (!state.ended) input.focus();
+      });
+
+      input.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" && !event.shiftKey) {
+          event.preventDefault();
+          form.requestSubmit();
+        }
+      });
+
+      startButton.addEventListener("click", startGame);
+      resetButton.addEventListener("click", () => {
+        resetGame();
+        document.querySelector("#game").scrollIntoView({ behavior: "smooth" });
+        input.focus();
+      });
+
+      resetGame();
+    })();
+  </script>
+</body>
+</html>

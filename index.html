@@ -3,117 +3,580 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#ffffff">
-  <title>WHITE — Simple & Pure</title>
+  <meta name="theme-color" content="#111313">
+  <meta name="description" content="내가 직접 대사를 쓰고 진상 손님과 이야기를 만들어 가는 편의점 심야 근무 시뮬레이터.">
+  <title>야간 근무 — 진상 손님 응대 시뮬레이터</title>
   <style>
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: #fff;
-      color: #222;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.6;
+    :root {
+      color-scheme: dark;
+      --bg: #111313;
+      --panel: #191c1b;
+      --panel-light: #202422;
+      --line: #303633;
+      --text: #f0f2e9;
+      --muted: #9da69e;
+      --lime: #d3ff63;
+      --orange: #ff9a5c;
+      --red: #ff6d69;
     }
-    a { color: inherit; text-decoration: none; }
-    .wrap { width: min(1100px, calc(100% - 48px)); margin: auto; }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 74% -16%, rgb(91 119 48 / 17%), transparent 42%),
+        var(--bg);
+      font-family: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.55;
+    }
+
+    button, textarea { font: inherit; }
+    button { color: inherit; }
+    .shell { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
     header {
-      height: 76px;
+      height: 74px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid #f0f0f0;
+      border-bottom: 1px solid rgb(255 255 255 / 8%);
     }
-    .logo { font-size: 19px; font-weight: 700; letter-spacing: 3px; }
-    nav { display: flex; gap: 30px; color: #666; font-size: 13px; }
-    nav a:hover { color: #111; }
-    .hero {
-      min-height: 520px;
-      margin: 38px 0 70px;
-      padding: 80px 24px;
-      border-radius: 18px;
-      background: #f7f7f7;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
+
+    .brand { display: flex; align-items: center; gap: 11px; font-size: 15px; font-weight: 800; letter-spacing: -.3px; }
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      color: #141711;
+      background: var(--lime);
+      border-radius: 10px;
+      font-size: 18px;
     }
-    .eyebrow { color: #999; font-size: 11px; letter-spacing: 4px; }
-    h1 { margin: 12px 0; font-size: clamp(38px, 7vw, 68px); line-height: 1.15; letter-spacing: -2px; }
-    .hero p { color: #888; font-size: 14px; margin: 8px 0 28px; }
-    .button {
-      display: inline-block;
-      padding: 11px 24px;
-      border: 1px solid #ddd;
+
+    .shift-pill {
+      padding: 6px 11px;
+      color: #c9d0c8;
+      background: #1b201d;
+      border: 1px solid #303a31;
       border-radius: 999px;
-      background: #fff;
-      font-size: 12px;
-      transition: .2s ease;
+      font-size: 11px;
+      letter-spacing: .5px;
     }
-    .button:hover { background: #222; border-color: #222; color: #fff; }
-    .section-title { text-align: center; margin-bottom: 28px; }
-    .section-title h2 { font-size: 23px; margin: 0 0 5px; }
-    .section-title p { margin: 0; color: #999; font-size: 13px; }
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 90px; }
-    .card { padding: 28px; border: 1px solid #eee; border-radius: 14px; min-height: 160px; }
-    .card .number { color: #bbb; font-size: 11px; letter-spacing: 2px; }
-    .card h3 { font-size: 16px; margin: 14px 0 6px; }
-    .card p { color: #888; font-size: 13px; margin: 0; }
-    footer { border-top: 1px solid #eee; padding: 24px 0; color: #aaa; font-size: 11px; text-align: center; }
-    @media (max-width: 640px) {
-      .wrap { width: min(100% - 32px, 1100px); }
-      header { height: 66px; }
-      nav { gap: 14px; font-size: 11px; }
-      .hero { min-height: 410px; margin-top: 22px; }
-      .cards { grid-template-columns: 1fr; gap: 12px; }
-      .card { min-height: 130px; }
+
+    .shift-pill::before {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      margin-right: 7px;
+      background: var(--lime);
+      border-radius: 50%;
+      content: "";
+      box-shadow: 0 0 10px rgb(211 255 99 / 65%);
+    }
+
+    main { padding: 34px 0 56px; }
+    .intro { margin-bottom: 22px; }
+    .eyebrow { color: var(--lime); font-size: 10px; font-weight: 800; letter-spacing: 2px; }
+    h1 { margin: 7px 0 4px; font-size: clamp(24px, 4vw, 34px); letter-spacing: -1.2px; line-height: 1.2; }
+    .intro p { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+
+    .game { display: grid; grid-template-columns: minmax(0, 1fr) 292px; gap: 16px; align-items: start; }
+    .stage, .side-card { overflow: hidden; background: var(--panel); border: 1px solid var(--line); border-radius: 15px; }
+
+    .store-scene {
+      position: relative;
+      display: flex;
+      min-height: 182px;
+      align-items: center;
+      justify-content: space-between;
+      overflow: hidden;
+      padding: 24px 33px;
+      background:
+        linear-gradient(90deg, transparent 49.8%, rgb(255 255 255 / 3%) 50%, transparent 50.2%),
+        linear-gradient(0deg, #242721 0 16%, transparent 16%),
+        repeating-linear-gradient(90deg, transparent 0 105px, rgb(255 255 255 / 3%) 106px 107px),
+        linear-gradient(145deg, #34382c, #222622 55%, #30291f);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .store-scene::before {
+      position: absolute;
+      top: 24px;
+      right: 28%;
+      left: 28%;
+      height: 34px;
+      border: 1px solid rgb(211 255 99 / 23%);
+      border-radius: 5px;
+      background: linear-gradient(90deg, rgb(211 255 99 / 3%), rgb(211 255 99 / 16%), rgb(211 255 99 / 3%));
+      content: "";
+      box-shadow: 0 0 30px rgb(211 255 99 / 8%);
+    }
+
+    .scene-label { z-index: 1; align-self: flex-start; color: #c1c8b9; font-size: 10px; font-weight: 700; letter-spacing: 1.4px; }
+    .scene-label span { display: block; margin-top: 5px; color: #899186; font-size: 10px; font-weight: 400; letter-spacing: 0; }
+    .customer { z-index: 1; display: flex; align-items: center; gap: 13px; margin-top: 22px; }
+    .avatar {
+      display: grid;
+      width: 66px;
+      height: 66px;
+      place-items: center;
+      background: #f2b48a;
+      border: 4px solid rgb(255 255 255 / 10%);
+      border-radius: 22px 22px 18px 18px;
+      font-size: 39px;
+      filter: drop-shadow(0 8px 12px rgb(0 0 0 / 25%));
+    }
+
+    .customer-copy { max-width: 200px; }
+    .customer-name { color: #fff; font-size: 13px; font-weight: 800; }
+    .customer-role { color: #c6cbbf; font-size: 10px; }
+    .speech {
+      position: relative;
+      z-index: 1;
+      max-width: 48%;
+      padding: 11px 14px;
+      color: #f2eee7;
+      background: #171a18;
+      border: 1px solid #41463d;
+      border-radius: 12px 12px 12px 3px;
+      font-size: 12px;
+      box-shadow: 0 8px 24px rgb(0 0 0 / 14%);
+    }
+
+    .conversation { display: flex; min-height: 270px; max-height: 330px; flex-direction: column; gap: 12px; overflow-y: auto; padding: 18px 20px; scroll-behavior: smooth; }
+    .message { display: flex; flex-direction: column; gap: 3px; align-items: flex-start; }
+    .message.player { align-items: flex-end; }
+    .message-meta { color: #879087; font-size: 10px; }
+    .bubble { max-width: min(88%, 520px); padding: 9px 12px; background: #222725; border: 1px solid #343b36; border-radius: 4px 12px 12px; font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .player .bubble { color: #15190e; background: var(--lime); border-color: var(--lime); border-radius: 12px 4px 12px 12px; }
+    .system-note { align-self: center; color: #858e84; font-size: 10px; text-align: center; }
+    .composer { padding: 15px 18px 17px; background: #171a18; border-top: 1px solid var(--line); }
+    .composer-label { display: flex; justify-content: space-between; margin-bottom: 8px; color: #d4d9d0; font-size: 11px; font-weight: 700; }
+    .composer-label span { color: #899188; font-size: 10px; font-weight: 400; }
+    .input-row { display: flex; gap: 9px; align-items: stretch; }
+    textarea {
+      min-width: 0;
+      min-height: 48px;
+      max-height: 120px;
+      flex: 1;
+      resize: vertical;
+      padding: 12px 13px;
+      color: var(--text);
+      background: #111412;
+      border: 1px solid #3a433b;
+      border-radius: 9px;
+      outline: none;
+      font-size: 12px;
+    }
+
+    textarea:focus { border-color: var(--lime); box-shadow: 0 0 0 3px rgb(211 255 99 / 10%); }
+    textarea::placeholder { color: #737d74; }
+    .send {
+      min-width: 78px;
+      padding: 0 15px;
+      color: #161a0e;
+      background: var(--lime);
+      border: 0;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 800;
+      transition: transform .15s ease, filter .15s ease;
+    }
+
+    .send:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+    .send:disabled { cursor: not-allowed; filter: grayscale(.6); opacity: .6; }
+    .composer-hint { margin: 8px 0 0; color: #778078; font-size: 10px; }
+    .side-card { padding: 17px; }
+    .side-card + .side-card { margin-top: 12px; }
+    .side-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; font-size: 12px; font-weight: 800; }
+    .round { color: var(--lime); font-size: 10px; font-weight: 700; }
+    .meter-label { display: flex; justify-content: space-between; margin: 14px 0 7px; color: #c7cdc4; font-size: 10px; }
+    .meter-label strong { color: var(--text); font-size: 10px; }
+    .meter { height: 7px; overflow: hidden; background: #303631; border-radius: 9px; }
+    .meter-fill { width: 50%; height: 100%; background: var(--orange); border-radius: inherit; transition: width .35s ease, background .35s ease; }
+    .meter-fill.trust { background: var(--lime); }
+    .objective { margin: 15px 0 0; padding: 11px 12px; color: #c5ccc2; background: #202522; border: 1px solid #343d36; border-radius: 9px; font-size: 11px; }
+    .objective strong { display: block; margin-bottom: 3px; color: var(--lime); font-size: 10px; }
+    .suggestions { display: grid; gap: 7px; }
+    .suggestion {
+      padding: 9px 10px;
+      color: #d5dad2;
+      text-align: left;
+      background: #202421;
+      border: 1px solid #343b36;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 10px;
+      line-height: 1.5;
+      transition: border-color .15s ease, background .15s ease;
+    }
+
+    .suggestion:hover:not(:disabled) { background: #272d28; border-color: #66734d; }
+    .suggestion:disabled { cursor: not-allowed; opacity: .55; }
+    .note { margin: 11px 0 0; color: #838d83; font-size: 10px; line-height: 1.6; }
+    .restart {
+      width: 100%;
+      margin-top: 14px;
+      padding: 9px;
+      color: #d6ddd4;
+      background: transparent;
+      border: 1px solid #424a43;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 10px;
+    }
+
+    .restart:hover { border-color: var(--lime); }
+    .ending { display: none; margin-top: 12px; padding: 12px; background: #252b23; border: 1px solid #59654a; border-radius: 9px; }
+    .ending.visible { display: block; }
+    .ending strong { display: block; margin-bottom: 4px; color: var(--lime); font-size: 12px; }
+    .ending p { margin: 0; color: #cbd2c7; font-size: 11px; }
+    footer { padding: 18px 0; color: #747d75; border-top: 1px solid rgb(255 255 255 / 7%); font-size: 10px; text-align: center; }
+
+    @media (max-width: 780px) {
+      .game { grid-template-columns: 1fr; }
+      .side-column { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .side-card + .side-card { margin-top: 0; }
+      .side-card:last-child { grid-column: 1 / -1; }
+      .suggestions { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 520px) {
+      .shell { width: min(100% - 26px, 1120px); }
+      header { height: 64px; }
+      main { padding-top: 26px; }
+      .store-scene { min-height: 160px; padding: 19px 15px; }
+      .avatar { width: 54px; height: 54px; font-size: 32px; }
+      .customer { gap: 9px; }
+      .customer-copy { max-width: 112px; }
+      .speech { max-width: 48%; padding: 9px 10px; font-size: 10px; }
+      .conversation { min-height: 250px; padding: 15px 13px; }
+      .composer { padding: 13px; }
+      .side-column { grid-template-columns: 1fr; }
+      .side-card:last-child { grid-column: auto; }
+      .suggestions { grid-template-columns: 1fr; }
+      .shift-pill { padding: 5px 8px; font-size: 10px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
-  <header class="wrap">
-    <a class="logo" href="#home">WHITE</a>
-    <nav aria-label="메인 메뉴">
-      <a href="#home">HOME</a>
-      <a href="#about">ABOUT</a>
-      <a href="#contact">CONTACT</a>
-    </nav>
+  <header class="shell">
+    <a class="brand" href="#home" aria-label="야간 근무 홈">
+      <span class="brand-mark" aria-hidden="true">夜</span>
+      <span>야간 근무</span>
+    </a>
+    <span class="shift-pill">23:47 · 영업 중</span>
   </header>
 
-  <main class="wrap">
-    <section class="hero" id="home">
-      <span class="eyebrow">WELCOME TO WHITE</span>
-      <h1>Simple &amp; Pure</h1>
-      <p>복잡함은 덜어내고, 깔끔함만 남긴 공간.</p>
-      <a class="button" href="#about">EXPLORE MORE</a>
+  <main class="shell" id="home">
+    <section class="intro" aria-labelledby="page-title">
+      <span class="eyebrow">CONVENIENCE STORE / NIGHT SHIFT</span>
+      <h1 id="page-title">오늘도 쉽지 않은 야간 근무</h1>
+      <p>하고 싶은 말을 직접 입력해 보세요. 손님의 반응과 이야기는 당신의 말투에 따라 달라집니다.</p>
     </section>
 
-    <section id="about">
-      <div class="section-title">
-        <h2>About Us</h2>
-        <p>작은 여백이 만드는 편안함</p>
+    <section class="game" aria-label="편의점 응대 시뮬레이터">
+      <div class="stage">
+        <div class="store-scene" aria-label="늦은 밤 편의점 계산대">
+          <div class="scene-label">24H · CONVENIENCE STORE<span>냉장고 모터 소리만 웅웅거린다.</span></div>
+          <div class="customer">
+            <div class="avatar" id="customer-avatar" aria-hidden="true">😠</div>
+            <div class="customer-copy">
+              <div class="customer-name">박 손님</div>
+              <div class="customer-role">목소리가 점점 커지고 있다</div>
+            </div>
+          </div>
+          <div class="speech" id="scene-line" aria-live="polite">이거 1+1이라며요? 계산은 왜 두 개 다 받아요? 장난해요?</div>
+        </div>
+
+        <div class="conversation" id="conversation" role="log" aria-label="대화 내용" aria-live="polite" aria-relevant="additions">
+          <div class="system-note">야간 근무 시작 · 손님이 행사 상품 계산에 항의한다.</div>
+          <div class="message">
+            <span class="message-meta">박 손님 · 23:47</span>
+            <div class="bubble">이거 1+1이라며요? 계산은 왜 두 개 다 받아요? 장난해요?</div>
+          </div>
+        </div>
+
+        <form class="composer" id="reply-form">
+          <label class="composer-label" for="reply-input">내 대사 <span>Enter로 전송 · 최대 320자</span></label>
+          <div class="input-row">
+            <textarea id="reply-input" maxlength="320" rows="2" placeholder="예: 영수증을 같이 확인해 볼게요. 행사 조건부터 살펴보죠." aria-label="손님에게 할 말" required></textarea>
+            <button class="send" id="send-button" type="submit">말하기 <span aria-hidden="true">↗</span></button>
+          </div>
+          <p class="composer-hint">원하는 말을 직접 써 보세요. 상황에 따라 손님이 진정하거나, 더 화를 내거나, 매니저를 부르게 됩니다.</p>
+        </form>
       </div>
-      <div class="cards">
-        <article class="card">
-          <span class="number">01 / SIMPLE</span>
-          <h3>심플한 디자인</h3>
-          <p>불필요한 장식 없이 꼭 필요한 요소만 담았어요.</p>
-        </article>
-        <article class="card">
-          <span class="number">02 / WHITE</span>
-          <h3>깨끗한 분위기</h3>
-          <p>화이트와 은은한 회색으로 편안함을 표현했어요.</p>
-        </article>
-        <article class="card">
-          <span class="number">03 / SPACE</span>
-          <h3>여유로운 공간</h3>
-          <p>넉넉한 여백으로 콘텐츠에 집중할 수 있어요.</p>
-        </article>
-      </div>
+
+      <aside class="side-column" aria-label="상황과 응대 도움말">
+        <section class="side-card">
+          <div class="side-title">현재 상황 <span class="round" id="round-label">응대 1 / 4</span></div>
+          <div class="meter-label"><span>손님 진상 온도</span><strong id="anger-value">56%</strong></div>
+          <div class="meter" role="meter" aria-label="손님 진상 온도" aria-valuemin="0" aria-valuemax="100" aria-valuenow="56">
+            <div class="meter-fill" id="anger-meter" style="width: 56%"></div>
+          </div>
+          <div class="meter-label"><span>대화의 여지</span><strong id="trust-value">44%</strong></div>
+          <div class="meter" role="meter" aria-label="대화의 여지" aria-valuemin="0" aria-valuemax="100" aria-valuenow="44">
+            <div class="meter-fill trust" id="trust-meter" style="width: 44%"></div>
+          </div>
+          <div class="objective"><strong>오늘의 목표</strong><span id="objective-text">행사 조건을 확인하고, 대화의 주도권을 잡자.</span></div>
+          <div class="ending" id="ending" aria-live="polite">
+            <strong id="ending-title"></strong>
+            <p id="ending-copy"></p>
+          </div>
+          <button class="restart" id="restart-button" type="button">처음부터 다시하기</button>
+        </section>
+
+        <section class="side-card">
+          <div class="side-title">이런 식으로 말해도 좋아요</div>
+          <div class="suggestions">
+            <button class="suggestion" type="button">영수증이랑 행사 조건을 같이 확인해 볼게요.</button>
+            <button class="suggestion" type="button">불편하신 건 알겠어요. 그래도 욕설은 멈춰 주세요.</button>
+            <button class="suggestion" type="button">계속 언성을 높이시면 매니저를 부르겠습니다.</button>
+          </div>
+          <p class="note">선택지는 예시일 뿐이에요. 어떤 말이든 직접 입력하면 그에 맞춰 이야기가 이어집니다.</p>
+        </section>
+      </aside>
     </section>
   </main>
 
-  <footer id="contact">© 2026 WHITE. All rights reserved.</footer>
+  <footer class="shell">짧은 이야기 시뮬레이터 · 대화 내용은 이 브라우저에서만 처리됩니다.</footer>
+
+  <script>
+    (() => {
+      const form = document.querySelector("#reply-form");
+      const input = document.querySelector("#reply-input");
+      const sendButton = document.querySelector("#send-button");
+      const conversation = document.querySelector("#conversation");
+      const suggestions = [...document.querySelectorAll(".suggestion")];
+      const roundLabel = document.querySelector("#round-label");
+      const angerValue = document.querySelector("#anger-value");
+      const angerMeter = document.querySelector("#anger-meter");
+      const trustValue = document.querySelector("#trust-value");
+      const trustMeter = document.querySelector("#trust-meter");
+      const objectiveText = document.querySelector("#objective-text");
+      const sceneLine = document.querySelector("#scene-line");
+      const avatar = document.querySelector("#customer-avatar");
+      const ending = document.querySelector("#ending");
+      const endingTitle = document.querySelector("#ending-title");
+      const endingCopy = document.querySelector("#ending-copy");
+      const restartButton = document.querySelector("#restart-button");
+
+      const initialCustomerLine = "이거 1+1이라며요? 계산은 왜 두 개 다 받아요? 장난해요?";
+      const storyBeats = [
+        "아까는 분명 행사라고 써 있었는데. 손님한테 잘못 본 거라고 할 거예요?",
+        "포인트도 안 들어왔잖아요. 하나부터 열까지 내가 확인해야 돼요?",
+        "하, 말은 잘하시네. 그래서 지금 환불해 줄 거예요, 말 거예요?",
+        "…좋아요. 이제 어떻게 할 건지 확실히 말해 봐요."
+      ];
+
+      let state;
+
+      function resetGame() {
+        state = { turn: 0, anger: 56, trust: 44, finished: false, managerCalled: false };
+        conversation.replaceChildren();
+        addNote("야간 근무 시작 · 손님이 행사 상품 계산에 항의한다.");
+        addMessage("customer", initialCustomerLine, "박 손님 · 23:47");
+        input.disabled = false;
+        input.value = "";
+        sendButton.disabled = false;
+        suggestions.forEach((button) => { button.disabled = false; });
+        ending.classList.remove("visible");
+        sceneLine.textContent = initialCustomerLine;
+        avatar.textContent = "😠";
+        updateStatus();
+        input.focus();
+      }
+
+      function addNote(text) {
+        const note = document.createElement("div");
+        note.className = "system-note";
+        note.textContent = text;
+        conversation.append(note);
+      }
+
+      function addMessage(role, text, label) {
+        const message = document.createElement("div");
+        message.className = role === "player" ? "message player" : "message";
+        const meta = document.createElement("span");
+        meta.className = "message-meta";
+        meta.textContent = label;
+        const bubble = document.createElement("div");
+        bubble.className = "bubble";
+        bubble.textContent = text;
+        message.append(meta, bubble);
+        conversation.append(message);
+        conversation.scrollTop = conversation.scrollHeight;
+      }
+
+      function updateMeter(value, label, fill, meter) {
+        label.textContent = `${value}%`;
+        fill.style.width = `${value}%`;
+        meter.setAttribute("aria-valuenow", String(value));
+      }
+
+      function updateStatus() {
+        const completedRounds = Math.min(state.turn + 1, 4);
+        roundLabel.textContent = `응대 ${completedRounds} / 4`;
+        updateMeter(state.anger, angerValue, angerMeter, angerMeter.parentElement);
+        updateMeter(state.trust, trustValue, trustMeter, trustMeter.parentElement);
+        angerMeter.style.background = state.anger >= 76 ? "var(--red)" : state.anger >= 48 ? "var(--orange)" : "var(--lime)";
+        if (state.turn === 0) objectiveText.textContent = "행사 조건을 확인하고, 대화의 주도권을 잡자.";
+        else if (state.turn === 1) objectiveText.textContent = state.managerCalled ? "매니저와 함께 상황을 안전하게 정리하자." : "문제를 해결하되, 폭언에는 선을 긋자.";
+        else if (!state.finished) objectiveText.textContent = "마지막 응대다. 원하는 결말을 만들어 보자.";
+      }
+
+      function classify(text) {
+        const normalized = text.toLowerCase();
+        const threatening = /죽여|죽인다|때려|패버|쳐버|칼로|부숴/.test(normalized);
+        const boundary = /욕설|폭언|그만|멈춰|선 넘|매니저|점장|신고|규정|기록/.test(normalized);
+        const calm = /확인|설명|도와|죄송|안내|차분|영수증|조건|환불|교환/.test(normalized);
+        const insult = /씨발|시발|개새끼|병신|꺼져|미친/.test(normalized);
+        const humor = /농담|웃|재밌|드립|ㅎㅎ|ㅋㅋ/.test(normalized);
+        return { threatening, boundary, calm, insult, humor };
+      }
+
+      function customerReply(text, signals) {
+        if (signals.threatening) {
+          state.anger = Math.min(100, state.anger + 14);
+          state.trust = Math.max(0, state.trust - 12);
+          state.managerCalled = true;
+          return "뭐, 지금 위협하는 거예요? 더는 대화 못 하겠어요. 매니저 불러요. 여기서 기다릴게요.";
+        }
+
+        if (signals.insult) {
+          state.anger = Math.min(100, state.anger + 12);
+          state.trust = Math.max(0, state.trust - 10);
+          return "뭐라고요? 지금 나한테 욕한 거예요? 아, 진짜. 말로 해결하자고요!";
+        }
+
+        if (signals.boundary) {
+          state.anger = Math.max(8, state.anger - 7);
+          state.trust = Math.min(100, state.trust + 10);
+          if (/매니저|점장|신고/.test(text)) state.managerCalled = true;
+          if (state.managerCalled) {
+            return "…매니저까지 부를 일인가요? 좋아요. 그분 오시면 영수증이랑 행사 안내도 같이 확인하죠.";
+          }
+          return "아… 알겠어요. 목소리 낮출게요. 대신 행사 조건은 제대로 확인해 줘요.";
+        }
+
+        if (signals.calm) {
+          state.anger = Math.max(8, state.anger - 12);
+          state.trust = Math.min(100, state.trust + 13);
+          if (/환불|교환/.test(text)) return "환불이나 교환이 되는지 확인해 주는 거죠? 좋아요, 영수증 여기 있어요. 제대로만 봐줘요.";
+          return "…그래요, 영수증 여기 있어요. 행사 안내도 같이 봐요. 내가 잘못 본 건지 확인해 봅시다.";
+        }
+
+        if (signals.humor) {
+          state.anger = Math.max(12, state.anger - 4);
+          state.trust = Math.min(100, state.trust + 4);
+          return "지금 농담할 기분은 아닌데… 하, 알겠어요. 일단 영수증부터 같이 봐요.";
+        }
+
+        state.anger = Math.min(100, state.anger + 5);
+        state.trust = Math.max(0, state.trust - 3);
+        return [
+          "그래서 해 준다는 거예요, 안 해 준다는 거예요? 똑바로 말해 봐요.",
+          "말 돌리지 말고요. 지금 이 계산이 맞는지 아닌지만 확인해 달라고요.",
+          "아직 해결된 게 하나도 없잖아요. 어떻게 할 건지 얘기해 봐요.",
+          "좋아요, 마지막으로 물을게요. 어떻게 마무리할 거예요?"
+        ][Math.min(state.turn, 3)];
+      }
+
+      function finishStory() {
+        state.finished = true;
+        input.disabled = true;
+        sendButton.disabled = true;
+        suggestions.forEach((button) => { button.disabled = true; });
+
+        let title;
+        let copy;
+        let lastLine;
+        if (state.managerCalled) {
+          title = "매니저와 함께 마무리";
+          copy = "매니저가 도착해 행사 조건과 영수증을 확인했다. 응대는 기록으로 남았고, 당신은 혼자서 감당하지 않아도 됐다.";
+          lastLine = "매니저 오셨네요. 그럼 영수증부터 다시 확인해 주세요. 아까는 좀… 목소리가 컸네요.";
+          avatar.textContent = "😶";
+        } else if (state.trust >= 68 && state.anger <= 48) {
+          title = "차분하게 해결";
+          copy = "행사 조건을 함께 확인하고 계산을 바로잡았다. 손님은 투덜거리면서도 고개를 끄덕였고, 매장은 다시 조용해졌다.";
+          lastLine = "…행사 조건을 내가 잘못 봤나 보네요. 확인해 줘서 고마워요. 아까 소리친 건 미안해요.";
+          avatar.textContent = "😳";
+        } else if (state.anger >= 78) {
+          title = "대화 중단, 안전이 먼저";
+          copy = "언성이 더 높아지자 응대를 멈추고 매니저에게 도움을 요청했다. 안전을 지키는 것도 좋은 마무리다.";
+          lastLine = "…알겠어요. 매니저랑 얘기하죠. 더 언성 높이고 싶진 않아요.";
+          avatar.textContent = "😤";
+        } else {
+          title = "서로 한발 물러서기";
+          copy = "완벽한 합의는 아니었지만, 필요한 확인과 안내를 마쳤다. 당신은 다음 손님을 위해 계산대를 정리했다.";
+          lastLine = "알았어요. 오늘은 여기까지 할게요. 다음엔 행사 안내를 좀 더 잘 보이게 해 주세요.";
+          avatar.textContent = "😐";
+        }
+
+        endingTitle.textContent = title;
+        endingCopy.textContent = copy;
+        ending.classList.add("visible");
+        sceneLine.textContent = lastLine;
+        addNote("응대 종료 · 결말은 당신의 대사와 선택에 따라 달라졌다.");
+        addMessage("customer", lastLine, "박 손님 · 23:52");
+        updateStatus();
+      }
+
+      function submitReply(text) {
+        const reply = text.trim().slice(0, 320);
+        if (!reply || state.finished) return;
+
+        addMessage("player", reply, "나 · 지금");
+        const signals = classify(reply);
+        const response = customerReply(reply, signals);
+        state.turn += 1;
+        sceneLine.textContent = response;
+        avatar.textContent = state.anger >= 76 ? "🤬" : state.anger >= 48 ? "😠" : state.trust >= 65 ? "😟" : "😤";
+        updateStatus();
+
+        if (state.turn >= 4) {
+          finishStory();
+        } else {
+          addMessage("customer", response, `박 손님 · 23:${String(47 + state.turn).padStart(2, "0")}`);
+          addNote(storyBeats[state.turn - 1]);
+        }
+      }
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        submitReply(input.value);
+        input.value = "";
+        input.focus();
+      });
+
+      input.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" && !event.shiftKey) {
+          event.preventDefault();
+          form.requestSubmit();
+        }
+      });
+
+      suggestions.forEach((button) => {
+        button.addEventListener("click", () => {
+          if (state.finished) return;
+          input.value = button.textContent.trim();
+          form.requestSubmit();
+        });
+      });
+
+      restartButton.addEventListener("click", resetGame);
+      resetGame();
+    })();
+  </script>
 </body>
 </html>
